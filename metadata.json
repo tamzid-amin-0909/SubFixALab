@@ -1,0 +1,8 @@
+{
+  "name": "Remix AniLab",
+  "description": "Anime discovery, episode streaming catalog, release schedule, watchlist, and immersive player powered by local test server responses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

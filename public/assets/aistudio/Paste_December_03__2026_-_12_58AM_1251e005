@@ -1,0 +1,981 @@
+
+add these api things to test server setup
+
+https://anifam.net/api/v1/app/search/suggest?q=hi
+{
+  "data": [
+    {
+      "id": 9304,
+      "slug": "ano-hi-mita-hana-no-namae-wo-bokutachi-wa-mada-shiranai-menma-e-no-tegami",
+      "title": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.: Menma e no Tegami",
+      "title_jp": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.: Menma e no Tegami",
+      "title_romaji": null,
+      "poster": "https://cdn.myanimelist.net/images/anime/1103/98120l.jpg",
+      "type": "Special",
+      "sub": 1,
+      "dub": 0,
+      "eps": 1,
+      "rating": null,
+      "duration": null,
+      "status": "completed",
+      "score": null
+    },
+    {
+      "id": 1677,
+      "slug": "kimagure-orangeroad-ano-hi-ni-kaeritai",
+      "title": "Kimagure Orange☆Road: Ano Hi ni Kaeritai",
+      "title_jp": "きまぐれオレンジ★ロード あの日にかえりたい",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/kimagure-orangeroad-ano-hi-ni-kaeritai.webp",
+      "type": "Movie",
+      "sub": 1,
+      "dub": 0,
+      "eps": 1,
+      "rating": "R",
+      "duration": "69m",
+      "status": "completed",
+      "score": 7.65
+    },
+    {
+      "id": 1010,
+      "slug": "tsuki-wa-higashi-ni-hi-wa-nishi-ni-operation-sanctuary-ova",
+      "title": "Tsuki wa Higashi ni Hi wa Nishi ni: Operation Sanctuary OVA",
+      "title_jp": "月は東に日は西に〜Operation Sanctuary〜 OVA",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/tsuki-wa-higashi-ni-hi-wa-nishi-ni-operation-sanctuary-ova.webp",
+      "type": "OVA",
+      "sub": 4,
+      "dub": 0,
+      "eps": 4,
+      "rating": "PG-13",
+      "duration": "12m",
+      "status": "completed",
+      "score": 5.87
+    },
+    {
+      "id": 5487,
+      "slug": "hi-no-tori-2772-ai-no-cosmozone",
+      "title": "Hi no Tori 2772: Ai no CosmoZone",
+      "title_jp": "Hi no Tori 2772: Ai no CosmoZone",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/hi-no-tori-2772-ai-no-cosmozone.webp",
+      "type": "Movie",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "G",
+      "duration": "121m",
+      "status": "completed",
+      "score": 6.63
+    },
+    {
+      "id": 991,
+      "slug": "tsuki-wa-higashi-ni-hi-wa-nishi-ni-operation-sanctuary",
+      "title": "Tsuki wa Higashi ni Hi wa Nishi ni: Operation Sanctuary",
+      "title_jp": "月は東に日は西に〜Operation Sanctuary〜",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/tsuki-wa-higashi-ni-hi-wa-nishi-ni-operation-sanctuary.webp",
+      "type": "TV",
+      "sub": 13,
+      "dub": 0,
+      "eps": 13,
+      "rating": "PG-13",
+      "duration": "12m",
+      "status": "completed",
+      "score": 6.2
+    },
+    {
+      "id": 7621,
+      "slug": "natsume-yuujinchou-itsuka-yuki-no-hi-ni",
+      "title": "Natsume Yuujinchou: Itsuka Yuki no Hi ni",
+      "title_jp": "Natsume Yuujinchou: Itsuka Yuki no Hi ni",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/natsume-yuujinchou-itsuka-yuki-no-hi-ni.webp",
+      "type": "OVA",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "PG-13",
+      "duration": "23m",
+      "status": "completed",
+      "score": 8.34
+    },
+    {
+      "id": 6567,
+      "slug": "sengoku-basara-setonai-no-gekitotsu-hi-wo-fuku-umi-no-daiyousai-fugaku",
+      "title": "Sengoku Basara: Setonai no Gekitotsu! Hi wo Fuku Umi no Daiyousai - Fugaku!!",
+      "title_jp": "Sengoku Basara: Setonai no Gekitotsu! Hi wo Fuku Umi no Daiyousai - Fugaku!!",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/sengoku-basara-setonai-no-gekitotsu-hi-wo-fuku-umi-no-daiyousai-fugaku.webp",
+      "type": "Special",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "PG-13",
+      "duration": "23m",
+      "status": "completed",
+      "score": 7.19
+    },
+    {
+      "id": 9235,
+      "slug": "nekopara-ova-extra",
+      "title": "Nekopara OVA Extra",
+      "title_jp": "Nekopara EXTRA Koneko no Hi no Yakusoku",
+      "title_romaji": "Nekopara EXTRA Koneko no Hi no Yakusoku",
+      "poster": "https://cdn.anipixcdn.co/thumbnail/be8a31b025a0bdefcbb98e63cf87ab70.jpg",
+      "type": "ONA",
+      "sub": 1,
+      "dub": 0,
+      "eps": 1,
+      "rating": "PG",
+      "duration": "21m",
+      "status": "completed",
+      "score": 7
+    },
+    {
+      "id": 3246,
+      "slug": "the-day-i-became-a-god",
+      "title": "The Day I Became a God",
+      "title_jp": "Kamisama ni Natta Hi",
+      "title_romaji": "Kamisama ni Natta Hi",
+      "poster": "/storage/media/2026/10/the-day-i-became-a-god.webp",
+      "type": "TV",
+      "sub": 12,
+      "dub": 12,
+      "eps": 12,
+      "rating": "G",
+      "duration": "24m",
+      "status": "completed",
+      "score": 7.69
+    },
+    {
+      "id": 5806,
+      "slug": "the-phoenix-space",
+      "title": "The Phoenix -Space-",
+      "title_jp": "Hi no Tori: Uchuu-hen",
+      "title_romaji": "Hi no Tori: Uchuu-hen",
+      "poster": "/storage/media/2026/10/the-phoenix-space.webp",
+      "type": "OVA",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "PG-13",
+      "duration": "48m",
+      "status": "completed",
+      "score": 6.97
+    },
+    {
+      "id": 1441,
+      "slug": "giant-robo-the-animation-the-day-the-earth-stood-still",
+      "title": "Giant Robo the Animation: The Day the Earth Stood Still",
+      "title_jp": "ジャイアントロボ THE ANIMATION 地球が静止する日",
+      "title_romaji": "Giant Robo the Animation: Chikyuu ga Seishi Suru Hi",
+      "poster": "/storage/media/2026/10/giant-robo-the-animation-the-day-the-earth-stood-still.webp",
+      "type": "OVA",
+      "sub": 7,
+      "dub": 7,
+      "eps": 7,
+      "rating": "PG-13",
+      "duration": "49m",
+      "status": "completed",
+      "score": 7.84
+    },
+    {
+      "id": 5654,
+      "slug": "the-phoenix-chapter-of-yamato",
+      "title": "The Phoenix: Chapter of Yamato",
+      "title_jp": "Hi no Tori: Yamato-hen",
+      "title_romaji": "Hi no Tori: Yamato-hen",
+      "poster": "/storage/media/2026/10/the-phoenix-chapter-of-yamato.webp",
+      "type": "OVA",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "PG-13",
+      "duration": "48m",
+      "status": "completed",
+      "score": 6.78
+    },
+    {
+      "id": 3075,
+      "slug": "phoenix-eden17",
+      "title": "PHOENIX: EDEN17",
+      "title_jp": "Hi no Tori: Eden no Sora",
+      "title_romaji": "Hi no Tori: Eden no Sora",
+      "poster": "/storage/media/2026/10/phoenix-eden17.webp",
+      "type": "ONA",
+      "sub": 4,
+      "dub": 0,
+      "eps": 4,
+      "rating": "R+",
+      "duration": "24m",
+      "status": "completed",
+      "score": 6.64
+    },
+    {
+      "id": 8268,
+      "slug": "getter-robo-armageddon",
+      "title": "Getter Robo: Armageddon",
+      "title_jp": "Change!! Getter Robo: Sekai Saigo no Hi",
+      "title_romaji": "Change!! Getter Robo: Sekai Saigo no Hi",
+      "poster": "/storage/media/2026/10/getter-robo-armageddon.webp",
+      "type": "OVA",
+      "sub": 13,
+      "dub": 13,
+      "eps": 13,
+      "rating": "R",
+      "duration": "25m",
+      "status": "completed",
+      "score": 7.68
+    },
+    {
+      "id": 6343,
+      "slug": "bird-of-fire",
+      "title": "Bird of Fire",
+      "title_jp": "Hi no Tori",
+      "title_romaji": "Hi no Tori",
+      "poster": "/storage/media/2026/10/bird-of-fire.webp",
+      "type": "TV",
+      "sub": 13,
+      "dub": 0,
+      "eps": 13,
+      "rating": "G",
+      "duration": "25m",
+      "status": "completed",
+      "score": 7.11
+    },
+    {
+      "id": 6254,
+      "slug": "phoenix-karma-chapter",
+      "title": "Phoenix: Karma Chapter",
+      "title_jp": "Hi no Tori: Houou-hen",
+      "title_romaji": "Hi no Tori: Houou-hen",
+      "poster": "/storage/media/2026/10/phoenix-karma-chapter.webp",
+      "type": "Movie",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "R+",
+      "duration": "60m",
+      "status": "completed",
+      "score": 6.91
+    },
+    {
+      "id": 7421,
+      "slug": "anohana-the-flower-we-saw-that-day",
+      "title": "anohana: The Flower We Saw That Day",
+      "title_jp": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.",
+      "title_romaji": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.",
+      "poster": "/storage/media/2026/10/anohana-the-flower-we-saw-that-day.webp",
+      "type": "TV",
+      "sub": 11,
+      "dub": 11,
+      "eps": 11,
+      "rating": "PG-13",
+      "duration": "22m",
+      "status": "completed",
+      "score": 8.35
+    },
+    {
+      "id": 7950,
+      "slug": "anohana-the-flower-we-saw-that-day-the-movie",
+      "title": "anohana: The Flower We Saw That Day: The Movie",
+      "title_jp": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai. Movie",
+      "title_romaji": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai. Movie",
+      "poster": "/storage/media/2026/10/anohana-the-flower-we-saw-that-day-the-movie.webp",
+      "type": "Movie",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "PG-13",
+      "duration": "99m",
+      "status": "completed",
+      "score": 7.99
+    },
+    {
+      "id": 8762,
+      "slug": "naruto-shippuuden-movie-3-inheritors-of-will-of-fire",
+      "title": "Naruto Shippuuden Movie 3: Inheritors of Will of Fire",
+      "title_jp": "Naruto: Shippuuden Movie 3 - Hi no Ishi wo Tsugu Mono",
+      "title_romaji": "Naruto: Shippuuden Movie 3 - Hi no Ishi wo Tsugu Mono",
+      "poster": "/storage/media/2026/10/naruto-shippuuden-movie-3-inheritors-of-will-of-fire.webp",
+      "type": "Movie",
+      "sub": 1,
+      "dub": 1,
+      "eps": null,
+      "rating": "PG-13",
+      "duration": "95m",
+      "status": "completed",
+      "score": 7.37
+    },
+    {
+      "id": 6795,
+      "slug": "boruto-naruto-the-movie-the-day-naruto-became-the-hokage",
+      "title": "Boruto: Naruto the Movie - The Day Naruto Became the Hokage",
+      "title_jp": "Boruto: Naruto the Movie - Naruto ga Hokage ni Natta Hi",
+      "title_romaji": "Boruto: Naruto the Movie - Naruto ga Hokage ni Natta Hi",
+      "poster": "/storage/media/2026/10/boruto-naruto-the-movie-the-day-naruto-became-the-hokage.webp",
+      "type": "Special",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "PG-13",
+      "duration": "10m",
+      "status": "completed",
+      "score": 7.43
+    },
+    {
+      "id": 6690,
+      "slug": "higepiyo",
+      "title": "Higepiyo",
+      "title_jp": "Higepiyo",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/higepiyo.webp",
+      "type": "TV",
+      "sub": 39,
+      "dub": 0,
+      "eps": 39,
+      "rating": "PG",
+      "duration": "5m",
+      "status": "completed",
+      "score": 7.13
+    },
+    {
+      "id": 9577,
+      "slug": "high-school-girls-9fbf3",
+      "title": "High School Girls",
+      "title_jp": "Joshikousei: Girl's High",
+      "title_romaji": "Joshikousei: Girl's High",
+      "poster": "https://cdn.anipixcdn.co/thumbnail/4eb69674b9c8892dda5bcf1bba1d7107.jpg",
+      "type": "TV",
+      "sub": 12,
+      "dub": 0,
+      "eps": 12,
+      "rating": "PG",
+      "duration": "24m",
+      "status": "completed",
+      "score": 6.59
+    },
+    {
+      "id": 9454,
+      "slug": "carnival-phantasm-hibichika-special-6ade0",
+      "title": "Carnival Phantasm: HibiChika Special",
+      "title_jp": "Carnival Phantasm: HibiChika Special",
+      "title_romaji": null,
+      "poster": "https://cdn.anipixcdn.co/thumbnail/bb9840e36376f378399a6fb2cf67aaf4.jpg",
+      "type": "Special",
+      "sub": 1,
+      "dub": 0,
+      "eps": 1,
+      "rating": "PG",
+      "duration": "26m",
+      "status": "completed",
+      "score": 7.32
+    },
+    {
+      "id": 7038,
+      "slug": "the-god-of-high-school",
+      "title": "The God of High School",
+      "title_jp": "The God of High School",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/the-god-of-high-school.webp",
+      "type": "TV",
+      "sub": 13,
+      "dub": 13,
+      "eps": 13,
+      "rating": "PG-13",
+      "duration": "23m",
+      "status": "completed",
+      "score": 7.25
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "per_page": 24,
+    "has_more": true,
+    "total": 106
+  }
+}
+also clicking in anime in anythere will run these
+https://anifam.net/api/v1/app/anime/5806
+https://anifam.net/api/v1/app/anime/5806/episodes
+5806 = id
+
+https://anifam.net/api/v1/app/schedule?date=2026-12-02&tz=Asia%2FDhaka
+{
+  "date": "2026-12-02",
+  "days": [
+    {
+      "date": "2026-11-25",
+      "label": "Wed, Nov 25"
+    },
+    {
+      "date": "2026-11-26",
+      "label": "Thu, Nov 26"
+    },
+    {
+      "date": "2026-11-27",
+      "label": "Fri, Nov 27"
+    },
+    {
+      "date": "2026-11-28",
+      "label": "Sat, Nov 28"
+    },
+    {
+      "date": "2026-11-29",
+      "label": "Sun, Nov 29"
+    },
+    {
+      "date": "2026-11-30",
+      "label": "Mon, Nov 30"
+    },
+    {
+      "date": "2026-12-01",
+      "label": "Tue, Dec 1"
+    },
+    {
+      "date": "2026-12-02",
+      "label": "Wed, Dec 2"
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Thu, Dec 3"
+    },
+    {
+      "date": "2026-12-04",
+      "label": "Fri, Dec 4"
+    },
+    {
+      "date": "2026-12-05",
+      "label": "Sat, Dec 5"
+    },
+    {
+      "date": "2026-12-06",
+      "label": "Sun, Dec 6"
+    },
+    {
+      "date": "2026-12-07",
+      "label": "Mon, Dec 7"
+    },
+    {
+      "date": "2026-12-08",
+      "label": "Tue, Dec 8"
+    },
+    {
+      "date": "2026-12-09",
+      "label": "Wed, Dec 9"
+    },
+    {
+      "date": "2026-12-10",
+      "label": "Thu, Dec 10"
+    },
+    {
+      "date": "2026-12-11",
+      "label": "Fri, Dec 11"
+    },
+    {
+      "date": "2026-12-12",
+      "label": "Sat, Dec 12"
+    },
+    {
+      "date": "2026-12-13",
+      "label": "Sun, Dec 13"
+    },
+    {
+      "date": "2026-12-14",
+      "label": "Mon, Dec 14"
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Tue, Dec 15"
+    },
+    {
+      "date": "2026-12-16",
+      "label": "Wed, Dec 16"
+    },
+    {
+      "date": "2026-12-17",
+      "label": "Thu, Dec 17"
+    },
+    {
+      "date": "2026-12-18",
+      "label": "Fri, Dec 18"
+    },
+    {
+      "date": "2026-12-19",
+      "label": "Sat, Dec 19"
+    },
+    {
+      "date": "2026-12-20",
+      "label": "Sun, Dec 20"
+    },
+    {
+      "date": "2026-12-21",
+      "label": "Mon, Dec 21"
+    },
+    {
+      "date": "2026-12-22",
+      "label": "Tue, Dec 22"
+    },
+    {
+      "date": "2026-12-23",
+      "label": "Wed, Dec 23"
+    }
+  ],
+  "items": [
+    {
+      "time": "08:00",
+      "airing_at": "2026-12-02T02:00:00Z",
+      "episode_number": 22,
+      "id": 134,
+      "slug": "yi-nian-yongheng-4",
+      "title": "Yi Nian Yongheng 4",
+      "title_jp": "一念永恒 第4季",
+      "title_romaji": "Yi Nian Yongheng",
+      "poster": "/storage/media/2026/10/yi-nian-yongheng-4.webp",
+      "type": "ONA",
+      "sub": 21,
+      "dub": 0,
+      "eps": 46,
+      "rating": null,
+      "duration": null,
+      "status": "airing",
+      "score": 7.48
+    },
+    {
+      "time": "08:00",
+      "airing_at": "2026-12-02T02:00:00Z",
+      "episode_number": 21,
+      "id": 9170,
+      "slug": "the-guardian-of-daxia",
+      "title": "The Guardian of Daxia",
+      "title_jp": "大夏守墓人",
+      "title_romaji": "Daxia Shou Mu Ren",
+      "poster": "/storage/media/2026/11/the-guardian-of-daxia.webp",
+      "type": "ONA",
+      "sub": 21,
+      "dub": 0,
+      "eps": 59,
+      "rating": "PG-13",
+      "duration": "11m",
+      "status": "airing",
+      "score": null
+    },
+    {
+      "time": "18:30",
+      "airing_at": "2026-12-02T12:30:00Z",
+      "episode_number": 9,
+      "id": 240,
+      "slug": "tantei-wa-mou-shindeiru-season-2",
+      "title": "Tantei wa mou, Shindeiru. Season 2",
+      "title_jp": "たんもし 2",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/tantei-wa-mou-shindeiru-season-2.webp",
+      "type": "TV",
+      "sub": 9,
+      "dub": 6,
+      "eps": 13,
+      "rating": null,
+      "duration": null,
+      "status": "airing",
+      "score": 7.15
+    },
+    {
+      "time": "19:00",
+      "airing_at": "2026-12-02T13:00:00Z",
+      "episode_number": 9,
+      "id": 47,
+      "slug": "the-world-s-strongest-witch",
+      "title": "The World's Strongest Witch",
+      "title_jp": "世界最強の魔女、始めました ～私だけ『攻略サイト』を見れる世界で自由に生きます～",
+      "title_romaji": "Sekai Saikyou no Majo, Hajimemashita",
+      "poster": "/storage/media/2026/10/the-world-s-strongest-witch.webp",
+      "type": "TV",
+      "sub": 9,
+      "dub": 6,
+      "eps": null,
+      "rating": null,
+      "duration": null,
+      "status": "airing",
+      "score": 6.81
+    },
+    {
+      "time": "19:00",
+      "airing_at": "2026-12-02T13:00:00Z",
+      "episode_number": 9,
+      "id": 66,
+      "slug": "sasaki-and-peeps-season-2",
+      "title": "Sasaki and Peeps Season 2",
+      "title_jp": "Sasaki to Pii-chan Season 2",
+      "title_romaji": "Sasaki to Pii-chan Season 2",
+      "poster": "/storage/media/2026/10/sasaki-and-peeps-season-2.webp",
+      "type": "TV",
+      "sub": 9,
+      "dub": 6,
+      "eps": 12,
+      "rating": "PG",
+      "duration": null,
+      "status": "airing",
+      "score": 7.25
+    },
+    {
+      "time": "20:45",
+      "airing_at": "2026-12-02T14:45:00Z",
+      "episode_number": 9,
+      "id": 56,
+      "slug": "magic-knight-rayearth-2026",
+      "title": "Magic Knight Rayearth (2026)",
+      "title_jp": "魔法騎士レイアース",
+      "title_romaji": "魔法騎士レイアース",
+      "poster": "/storage/media/2026/10/magic-knight-rayearth-2026.webp",
+      "type": "TV",
+      "sub": 9,
+      "dub": 6,
+      "eps": null,
+      "rating": "PG",
+      "duration": null,
+      "status": "airing",
+      "score": 7.31
+    },
+    {
+      "time": "21:00",
+      "airing_at": "2026-12-02T15:00:00Z",
+      "episode_number": 10,
+      "id": 18,
+      "slug": "the-prince-of-tennis-ii-u-17-world-cup-final-member-selection-match",
+      "title": "The Prince of Tennis II U-17 World Cup: Final Member Selection Match",
+      "title_jp": "Shin Tennis no Oujisama: U-17 World Cup Kesshou Member Ketteisen",
+      "title_romaji": "Shin Tennis no Oujisama: U-17 World Cup Kesshou Member Ketteisen",
+      "poster": "/storage/media/2026/10/the-prince-of-tennis-ii-u-17-world-cup-final-member-selection-match.webp",
+      "type": "TV",
+      "sub": 9,
+      "dub": 7,
+      "eps": 13,
+      "rating": "PG",
+      "duration": null,
+      "status": "airing",
+      "score": 6.65
+    },
+    {
+      "time": "21:30",
+      "airing_at": "2026-12-02T15:30:00Z",
+      "episode_number": 9,
+      "id": 19,
+      "slug": "juuou-mujin-dandivine",
+      "title": "Juuou Mujin Dandivine",
+      "title_jp": "Juuou Mujin Dandivine",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/juuou-mujin-dandivine.webp",
+      "type": "TV",
+      "sub": 8,
+      "dub": 0,
+      "eps": null,
+      "rating": null,
+      "duration": null,
+      "status": "airing",
+      "score": 5.61
+    },
+    {
+      "time": "21:30",
+      "airing_at": "2026-12-02T15:30:00Z",
+      "episode_number": 10,
+      "id": 266,
+      "slug": "tensei-shitara-ken-deshita-2nd",
+      "title": "Tensei Shitara Ken Deshita 2nd Season",
+      "title_jp": "Tensei Shitara Ken Deshita 2nd Season",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/tensei-shitara-ken-deshita-2nd.webp",
+      "type": "TV",
+      "sub": 9,
+      "dub": 6,
+      "eps": 12,
+      "rating": null,
+      "duration": null,
+      "status": "airing",
+      "score": 7.53
+    },
+    {
+      "time": "21:45",
+      "airing_at": "2026-12-02T15:45:00Z",
+      "episode_number": 9,
+      "id": 238,
+      "slug": "a-returner-s-magic-should-be-special-season-2",
+      "title": "A Returner's Magic Should be Special Season 2",
+      "title_jp": "귀환자의 마법은 특별해야 합니다",
+      "title_romaji": "Kikansha no Mahou wa Tokubetsu desu 2nd Season",
+      "poster": "/storage/media/2026/10/a-returner-s-magic-should-be-special-season-2.webp",
+      "type": "TV",
+      "sub": 8,
+      "dub": 8,
+      "eps": null,
+      "rating": null,
+      "duration": null,
+      "status": "airing",
+      "score": 6.69
+    }
+  ]
+}
+
+
+so add like the it will be 7 days below and sevendays after showed in schedule and
+click date will do this
+if intro or outro is null or both are null than dont show which is null.
+add
+{
+  "id": 9269,
+  "slug": "isekai-office-worker-the-other-world-s-books-depend-on-the-bean-counter-i-let-my-thoughts-wander-de2c9",
+  "title": "Isekai Office Worker: The Other World's Books Depend on the Bean Counter - I Let My Thoughts Wander",
+  "title_jp": "Isekai no Sata wa Shachiku Shidai: Omoi wo Hasemashita",
+  "title_romaji": "Isekai no Sata wa Shachiku Shidai: Omoi wo Hasemashita",
+  "poster": "https://cdn.anipixcdn.co/thumbnail/97657f3356a18b07ca9acadab5b8469d.jpg",
+  "type": "Special",
+  "sub": 1,
+  "dub": 1,
+  "eps": 1,
+  "rating": "PG",
+  "duration": "23m",
+  "status": "completed",
+  "score": 6.9,
+  "banner": null,
+  "synopsis": "Special episode included in Blu-ray & DVD volume 3 of Isekai no Sata wa Shachiku Shidai.",
+  "genres": [
+    {
+      "id": 27,
+      "slug": "boys-love",
+      "name": "Boys Love",
+      "image": null
+    },
+    {
+      "id": 3,
+      "slug": "fantasy",
+      "name": "Fantasy",
+      "image": null
+    }
+  ],
+  "studios": [
+    "Studio Deen"
+  ],
+  "season": "Spring 2026",
+  "aired": "May 27, 2026 to ?",
+  "mal_id": 63503,
+  "anilist_id": 212563,
+  "related": [],
+  "seasons": [],
+  "characters": [],
+  "next_episode_at": null,
+  "recommended": [
+    {
+      "id": 2199,
+      "slug": "demon-slayer-the-hashira-meeting-arc",
+      "title": "Demon Slayer: The Hashira Meeting Arc",
+      "title_jp": "Demon Slayer: The Hashira Meeting Arc",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/demon-slayer-the-hashira-meeting-arc.webp",
+      "type": "Movie",
+      "sub": 0,
+      "dub": 1,
+      "eps": null,
+      "rating": "R",
+      "duration": "160m",
+      "status": "completed",
+      "score": null
+    },
+    {
+      "id": 3466,
+      "slug": "dorami-chan-hello-kyouryuu-kids",
+      "title": "Dorami-chan: Hello Kyouryuu Kids!!",
+      "title_jp": "Dorami-chan: Hello Kyouryuu Kids!!",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/dorami-chan-hello-kyouryuu-kids.webp",
+      "type": "Movie",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "G",
+      "duration": "40m",
+      "status": "completed",
+      "score": null
+    },
+    {
+      "id": 1369,
+      "slug": "re-zero-starting-break-time-from-zero",
+      "title": "Re:ZERO ~Starting Break Time From Zero~",
+      "title_jp": "Re:ゼロから始める休憩時間〈ブレイクタイム〉",
+      "title_romaji": "Re:Zero kara Hajimeru Break Time",
+      "poster": "/storage/media/2026/10/re-zero-starting-break-time-from-zero.webp",
+      "type": "Special",
+      "sub": 11,
+      "dub": 0,
+      "eps": 11,
+      "rating": "PG-13",
+      "duration": "2m",
+      "status": "completed",
+      "score": 6.66
+    },
+    {
+      "id": 2382,
+      "slug": "let-this-grieving-soul-retire",
+      "title": "Let This Grieving Soul Retire",
+      "title_jp": "嘆きの亡霊は引退したい",
+      "title_romaji": "Nageki no Bourei wa Intai shitai",
+      "poster": "/storage/media/2026/10/let-this-grieving-soul-retire.webp",
+      "type": "TV",
+      "sub": 13,
+      "dub": 13,
+      "eps": 13,
+      "rating": "PG-13",
+      "duration": "23m",
+      "status": "completed",
+      "score": 6.92
+    },
+    {
+      "id": 4049,
+      "slug": "dragon-s-heaven",
+      "title": "Dragon's Heaven",
+      "title_jp": "Dragon's Heaven",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/dragon-s-heaven.webp",
+      "type": "OVA",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "PG-13",
+      "duration": "42m",
+      "status": "completed",
+      "score": 6.08
+    },
+    {
+      "id": 7908,
+      "slug": "the-secret-world-of-arrietty",
+      "title": "The Secret World of Arrietty",
+      "title_jp": "Karigurashi no Arrietty",
+      "title_romaji": "Karigurashi no Arrietty",
+      "poster": "/storage/media/2026/10/the-secret-world-of-arrietty.webp",
+      "type": "Movie",
+      "sub": 1,
+      "dub": 1,
+      "eps": null,
+      "rating": "G",
+      "duration": "94m",
+      "status": "completed",
+      "score": 7.97
+    },
+    {
+      "id": 1550,
+      "slug": "i-left-my-a-rank-party-to-help-my-former-students-reach-the-dungeon-depths",
+      "title": "I Left My A-Rank Party to Help My Former Students Reach the Dungeon Depths!",
+      "title_jp": "Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。",
+      "title_romaji": "A-Rank Party wo Ridatsu shita Ore wa, Moto Oshiego-tachi to Meikyuu Shinbu wo Mezasu.",
+      "poster": "/storage/media/2026/10/i-left-my-a-rank-party-to-help-my-former-students-reach-the-dungeon-depths.webp",
+      "type": "TV",
+      "sub": 24,
+      "dub": 24,
+      "eps": 24,
+      "rating": "PG-13",
+      "duration": "24m",
+      "status": "completed",
+      "score": 6.53
+    },
+    {
+      "id": 7038,
+      "slug": "the-god-of-high-school",
+      "title": "The God of High School",
+      "title_jp": "The God of High School",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/the-god-of-high-school.webp",
+      "type": "TV",
+      "sub": 13,
+      "dub": 13,
+      "eps": 13,
+      "rating": "PG-13",
+      "duration": "23m",
+      "status": "completed",
+      "score": 7.25
+    },
+    {
+      "id": 6880,
+      "slug": "drifters-the-outlandish-knight",
+      "title": "Drifters: The Outlandish Knight",
+      "title_jp": "Drifters: The Outlandish Knight",
+      "title_romaji": null,
+      "poster": "/storage/media/2026/10/drifters-the-outlandish-knight.webp",
+      "type": "OVA",
+      "sub": 1,
+      "dub": 0,
+      "eps": null,
+      "rating": "R",
+      "duration": "30m",
+      "status": "completed",
+      "score": 7.32
+    },
+    {
+      "id": 2805,
+      "slug": "mashle-magic-and-muscles-season-2",
+      "title": "Mashle: Magic and Muscles Season 2",
+      "title_jp": "Mashle 2nd Season",
+      "title_romaji": "Mashle 2nd Season",
+      "poster": "/storage/media/2026/10/mashle-magic-and-muscles-season-2.webp",
+      "type": "TV",
+      "sub": 12,
+      "dub": 12,
+      "eps": 12,
+      "rating": "PG-13",
+      "duration": "23m",
+      "status": "completed",
+      "score": 8.01
+    },
+    {
+      "id": 9447,
+      "slug": "we-without-wings-ova-a1a2d",
+      "title": "We Without Wings OVA",
+      "title_jp": "Oretachi ni Tsubasa wa Nai: Hadairo Ritsu Kyuuwari Zou!?",
+      "title_romaji": "Oretachi ni Tsubasa wa Nai: Hadairo Ritsu Kyuuwari Zou!?",
+      "poster": "https://cdn.anipixcdn.co/thumbnail/b288bc5dc5a26722897ec009d051b036.jpg",
+      "type": "OVA",
+      "sub": 1,
+      "dub": 0,
+      "eps": 1,
+      "rating": "R+",
+      "duration": "24m",
+      "status": "completed",
+      "score": 6.39
+    },
+    {
+      "id": 9548,
+      "slug": "maeterlinck-no-aoi-tori-tyltyl-mytyl-no-bouken-ryokou-feaa6",
+      "title": "Maeterlinck no Aoi Tori: Tyltyl Mytyl no Bouken Ryokou",
+      "title_jp": "Maeterlinck no Aoi Tori: Tyltyl Mytyl no Bouken Ryokou",
+      "title_romaji": null,
+      "poster": "https://cdn.anipixcdn.co/thumbnail/770a46c2ae9861fe44ba60dbafbabfb8.jpg",
+      "type": "TV",
+      "sub": 26,
+      "dub": 0,
+      "eps": 26,
+      "rating": "G",
+      "duration": "25m",
+      "status": "completed",
+      "score": 6.69
+    }
+  ],
+  "comments_count": 1,
+  "trailer_youtube_id": null
+}
+so from here add these recommended as more like this.
+add animation while showing images like a fade animation only first time. so it does not feel laggy.
+add like one can download episodes
+using hls stream download with referrer there will be ab arrow icon for advance settings 
+make it will detect the stream resolutions i mean quality from hls or ther formets etc.
+so user can select server and audio and dub or sub titile language. 
+make every anime images and its related text except stream urls will be cached so it can be seen.
+make user can goto Downloads if internet is missing from splash screen or any where
+and add like animation and rendering smooth ness techniques to make the app more smooth.
+add a center middle part layout in screen where double tapping will stop or pause or if paused then resume the video.
+another problem is while switching anything like subtitle or audio or server it shows the
+loading with thumbnail first then it went there. make it it will continue playing video from cache that is like cached realtime and when other loaded sub or thing will show that
+and there are servers names that dont have urls so dont add those
+it will assure smoothness.
+also in player setting add a button which can switch like fit, fill, 16:9,4:3,center, best fit etc
+so user can click and click and everyclicking will change it.
+also this button will be nest to full screen of player like fullscreen is right and beside the fools screens left it will be there.
+also add in settings of profile like in playwr settings add user can set custom intro skip like 01:00 and last 01:00 or like 2 or 3 or 4 minitues or they can set custom skip intro if they want or custom
+skip outro cuatom and both can be given different values with list and option to add custom value.so it will show when its turned on and there is no skip from server or null and there will be a toogle to Override the server to this always so even server has skip time stamps it will skip using this.

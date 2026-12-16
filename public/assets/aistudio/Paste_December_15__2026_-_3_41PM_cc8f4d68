@@ -1,0 +1,1264 @@
+<?php
+declare(strict_types=1);
+
+// ============================================================================
+// MyAnimeList API v2 Configuration
+// ============================================================================
+const MAL_CLIENT_ID = '94220f7662680cba47da0cff35317bae';
+const MAL_API_BASE  = 'https://api.myanimelist.net/v2';
+const CACHE_TTL     = 600; // 10 minutes local disk cache
+
+function cacheDir(): string {
+    $dir = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'anilab_mal_cache_hero';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0777, true);
+    }
+    return $dir;
+}
+
+function getCached(string $key): ?array {
+    $file = cacheDir() . DIRECTORY_SEPARATOR . md5($key) . '.json';
+    if (is_file($file) && (time() - filemtime($file)) < CACHE_TTL) {
+        $raw = @file_get_contents($file);
+        $dec = $raw !== false ? json_decode($raw, true) : null;
+        if (is_array($dec)) {
+            return $dec;
+        }
+    }
+    return null;
+}
+
+function setCached(string $key, array $data): void {
+    $file = cacheDir() . DIRECTORY_SEPARATOR . md5($key) . '.json';
+    @file_put_contents($file, json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+}
+
+function malGetMulti(array $requests): array {
+    $results = [];
+    $mh = curl_multi_init();
+    $handles = [];
+
+    foreach ($requests as $key => $req) {
+        $url = MAL_API_BASE . $req['endpoint'];
+        if (!empty($req['params'])) {
+            $url .= '?' . http_build_query($req['params']);
+        }
+
+        $cached = getCached($url);
+        if ($cached !== null) {
+            $results[$key] = ['ok' => true, 'error' => null, 'data' => $cached];
+            continue;
+        }
+
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING       => '',
+            CURLOPT_HTTPHEADER     => [
+                'Accept: application/json',
+                'X-MAL-CLIENT-ID: ' . MAL_CLIENT_ID,
+            ],
+            CURLOPT_CONNECTTIMEOUT => 6,
+            CURLOPT_TIMEOUT        => 12,
+        ]);
+        curl_multi_add_handle($mh, $ch);
+        $handles[$key] = ['ch' => $ch, 'url' => $url];
+    }
+
+    if (!empty($handles)) {
+        do {
+            $status = curl_multi_exec($mh, $active);
+            if ($active) {
+                curl_multi_select($mh, 0.2);
+            }
+        } while ($active && $status === CURLM_OK);
+
+        foreach ($handles as $key => $info) {
+            $ch   = $info['ch'];
+            $body = curl_multi_getcontent($ch);
+            $err  = curl_error($ch);
+            $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+            curl_multi_remove_handle($mh, $ch);
+            curl_close($ch);
+
+            if ($body === false || $body === '') {
+                $results[$key] = ['ok' => false, 'error' => $err ?: 'Request failed', 'data' => []];
+                continue;
+            }
+
+            $json = json_decode($body, true);
+            if ($code < 200 || $code >= 300 || !is_array($json)) {
+                $msg = is_array($json) && !empty($json['message']) ? (string)$json['message'] : "HTTP {$code}";
+                $results[$key] = ['ok' => false, 'error' => $msg, 'data' => []];
+                continue;
+            }
+
+            setCached($info['url'], $json);
+            $results[$key] = ['ok' => true, 'error' => null, 'data' => $json];
+        }
+    }
+
+    curl_multi_close($mh);
+    return $results;
+}
+
+function malGet(string $endpoint, array $params = []): array {
+    $res = malGetMulti(['single' => ['endpoint' => $endpoint, 'params' => $params]]);
+    return $res['single'] ?? ['ok' => false, 'error' => 'Request failed', 'data' => []];
+}
+
+function formatAgeRating(?string $malRating): string {
+    return match ($malRating) {
+        'g'     => 'G',
+        'pg'    => 'PG',
+        'pg_13' => 'PG-13',
+        'r'     => 'R',
+        'r+'    => 'R+',
+        'rx'    => 'Rx',
+        default => 'PG-13',
+    };
+}
+
+/**
+ * Returns ONLY the English title when available; falls back to default title if empty.
+ */
+function formatDisplayTitle(array $node): string {
+    $enTitle = trim((string)($node['alternative_titles']['en'] ?? ''));
+    if ($enTitle !== '') {
+        return $enTitle;
+    }
+    return trim((string)($node['title'] ?? 'Untitled'));
+}
+
+function currentSeasonInfo(): array {
+    $month = (int)date('n');
+    $year  = (int)date('Y');
+    $season = match (true) {
+        $month >= 1 && $month <= 3  => 'winter',
+        $month >= 4 && $month <= 6  => 'spring',
+        $month >= 7 && $month <= 9  => 'summer',
+        default                     => 'fall',
+    };
+    return [$year, $season];
+}
+
+function normalizeNode(array $node, ?int $rankNum = null): array {
+    $genres = array_slice(
+        array_values(array_filter(array_map(static fn($g) => (string)($g['name'] ?? ''), $node['genres'] ?? []))),
+        0,
+        4
+    );
+    return [
+        'id'     => (int)($node['id'] ?? 0),
+        'title'  => formatDisplayTitle($node),
+        'image'  => (string)($node['main_picture']['large'] ?? $node['main_picture']['medium'] ?? ''),
+        'rating' => formatAgeRating($node['rating'] ?? null),
+        'mean'   => isset($node['mean']) ? (float)$node['mean'] : null,
+        'eps'    => (int)($node['num_episodes'] ?? 0),
+        'type'   => strtoupper((string)($node['media_type'] ?? 'TV')),
+        'genres' => $genres,
+        'rank'   => $rankNum,
+    ];
+}
+
+[$curYear, $curSeason] = currentSeasonInfo();
+
+$catalogDefs = [
+    'bypopularity' => [
+        'title'     => 'Top Hits Anime',
+        'endpoint'  => '/anime/ranking',
+        'params'    => ['ranking_type' => 'bypopularity'],
+        'eager'     => true,
+        'show_rank' => true,
+    ],
+    'airing' => [
+        'title'     => 'New Episode Releases',
+        'endpoint'  => '/anime/ranking',
+        'params'    => ['ranking_type' => 'airing'],
+        'eager'     => true,
+        'show_rank' => false,
+    ],
+    'favorite' => [
+        'title'     => 'Most Favorite',
+        'endpoint'  => '/anime/ranking',
+        'params'    => ['ranking_type' => 'favorite'],
+        'eager'     => true,
+        'show_rank' => false,
+    ],
+    'tv' => [
+        'title'     => 'Top TV Series',
+        'endpoint'  => '/anime/ranking',
+        'params'    => ['ranking_type' => 'tv'],
+        'eager'     => false,
+        'show_rank' => false,
+    ],
+    'seasonal' => [
+        'title'     => ucfirst($curSeason) . " {$curYear} Season",
+        'endpoint'  => "/anime/season/{$curYear}/{$curSeason}",
+        'params'    => ['sort' => 'anime_num_list_users'],
+        'eager'     => false,
+        'show_rank' => false,
+    ],
+    'all' => [
+        'title'     => 'Top All-Time',
+        'endpoint'  => '/anime/ranking',
+        'params'    => ['ranking_type' => 'all'],
+        'eager'     => false,
+        'show_rank' => false,
+    ],
+    'upcoming' => [
+        'title'     => 'Top Upcoming',
+        'endpoint'  => '/anime/ranking',
+        'params'    => ['ranking_type' => 'upcoming'],
+        'eager'     => false,
+        'show_rank' => false,
+    ],
+    'movie' => [
+        'title'     => 'Top Movies',
+        'endpoint'  => '/anime/ranking',
+        'params'    => ['ranking_type' => 'movie'],
+        'eager'     => false,
+        'show_rank' => false,
+    ],
+    'ova' => [
+        'title'     => 'Top OVA',
+        'endpoint'  => '/anime/ranking',
+        'params'    => ['ranking_type' => 'ova'],
+        'eager'     => false,
+        'show_rank' => false,
+    ],
+    'special' => [
+        'title'     => 'Top Specials',
+        'endpoint'  => '/anime/ranking',
+        'params'    => ['ranking_type' => 'special'],
+        'eager'     => false,
+        'show_rank' => false,
+    ],
+];
+
+$listFields = 'id,title,alternative_titles,main_picture,rating,mean,num_episodes,media_type,genres';
+
+// ============================================================================
+// Fast AJAX JSON Endpoints (Lazy Catalog Rows + Detail & Suggestions Modal)
+// ============================================================================
+if (isset($_GET['ajax'])) {
+    header('Content-Type: application/json; charset=utf-8');
+    $ajaxType = (string)$_GET['ajax'];
+
+    if ($ajaxType === 'catalog') {
+        $key = (string)($_GET['key'] ?? '');
+        if (!isset($catalogDefs[$key])) {
+            echo json_encode(['ok' => false, 'error' => 'Invalid catalog key']);
+            exit;
+        }
+        $def = $catalogDefs[$key];
+        $res = malGet($def['endpoint'], array_merge($def['params'], [
+            'limit'  => 14,
+            'fields' => $listFields,
+        ]));
+        if (!$res['ok']) {
+            echo json_encode(['ok' => false, 'error' => $res['error']]);
+            exit;
+        }
+        $items = [];
+        foreach ($res['data']['data'] ?? [] as $idx => $row) {
+            if (!empty($row['node'])) {
+                $rankNum = !empty($def['show_rank']) ? ($row['ranking']['rank'] ?? ($idx + 1)) : null;
+                $items[] = normalizeNode($row['node'], $rankNum !== null ? (int)$rankNum : null);
+            }
+        }
+        echo json_encode(['ok' => true, 'items' => $items]);
+        exit;
+    }
+
+    if ($ajaxType === 'detail') {
+        $id = (int)($_GET['id'] ?? 0);
+        if ($id <= 0) {
+            echo json_encode(['ok' => false, 'error' => 'Invalid anime ID']);
+            exit;
+        }
+        $res = malGet("/anime/{$id}", [
+            'fields' => 'id,title,alternative_titles,main_picture,synopsis,mean,rank,media_type,status,genres,num_episodes,rating,studios,related_anime{id,title,alternative_titles,main_picture,rating,mean,num_episodes,media_type},recommendations{id,title,alternative_titles,main_picture,rating,mean,num_episodes,media_type}',
+        ]);
+        if (!$res['ok']) {
+            echo json_encode(['ok' => false, 'error' => $res['error']]);
+            exit;
+        }
+
+        $d = $res['data'];
+        $suggestions = [];
+        $seenIds = [$id => true];
+
+        foreach ($d['recommendations'] ?? [] as $rec) {
+            $node = $rec['node'] ?? null;
+            if (is_array($node) && !empty($node['id']) && !isset($seenIds[(int)$node['id']])) {
+                $seenIds[(int)$node['id']] = true;
+                $suggestions[] = normalizeNode($node);
+            }
+        }
+        foreach ($d['related_anime'] ?? [] as $rel) {
+            $node = $rel['node'] ?? null;
+            if (is_array($node) && !empty($node['id']) && !isset($seenIds[(int)$node['id']])) {
+                $seenIds[(int)$node['id']] = true;
+                $suggestions[] = normalizeNode($node);
+            }
+        }
+
+        if (empty($suggestions) && !empty($d['genres'][0]['name'])) {
+            $fallback = malGet('/anime', [
+                'q'      => (string)$d['genres'][0]['name'],
+                'limit'  => 10,
+                'fields' => $listFields,
+            ]);
+            foreach ($fallback['data']['data'] ?? [] as $row) {
+                $node = $row['node'] ?? null;
+                if (is_array($node) && !empty($node['id']) && !isset($seenIds[(int)$node['id']])) {
+                    $seenIds[(int)$node['id']] = true;
+                    $suggestions[] = normalizeNode($node);
+                }
+            }
+        }
+
+        echo json_encode([
+            'ok'          => true,
+            'anime'       => [
+                'id'       => (int)($d['id'] ?? $id),
+                'title'    => formatDisplayTitle($d),
+                'image'    => (string)($d['main_picture']['large'] ?? $d['main_picture']['medium'] ?? ''),
+                'rating'   => formatAgeRating($d['rating'] ?? null),
+                'mean'     => isset($d['mean']) ? number_format((float)$d['mean'], 2) : null,
+                'type'     => strtoupper((string)($d['media_type'] ?? 'TV')),
+                'eps'      => (int)($d['num_episodes'] ?? 0),
+                'status'   => ucwords(str_replace('_', ' ', (string)($d['status'] ?? ''))),
+                'genres'   => array_map(static fn($g) => (string)$g['name'], $d['genres'] ?? []),
+                'studios'  => array_map(static fn($s) => (string)$s['name'], $d['studios'] ?? []),
+                'synopsis' => (string)($d['synopsis'] ?? 'No synopsis available.'),
+            ],
+            'suggestions' => array_slice($suggestions, 0, 14),
+        ]);
+        exit;
+    }
+
+    echo json_encode(['ok' => false, 'error' => 'Unknown action']);
+    exit;
+}
+
+// ============================================================================
+// Initial Page Render (Top Hero Slider + Parallel Eager Rows + Lazy Rest)
+// ============================================================================
+$searchQuery = trim((string)($_GET['q'] ?? ''));
+$seeAllKey   = (string)($_GET['see_all'] ?? '');
+$sections    = [];
+$heroSlides  = [];
+$pageError   = null;
+
+if ($searchQuery !== '') {
+    $res = malGet('/anime', [
+        'q'      => $searchQuery,
+        'limit'  => 30,
+        'fields' => $listFields,
+    ]);
+    if ($res['ok']) {
+        $items = [];
+        foreach ($res['data']['data'] ?? [] as $row) {
+            if (!empty($row['node'])) {
+                $items[] = normalizeNode($row['node']);
+            }
+        }
+        $sections[] = [
+            'key'     => 'search',
+            'title'   => "Search: \"{$searchQuery}\"",
+            'items'   => $items,
+            'is_grid' => true,
+            'lazy'    => false,
+        ];
+    } else {
+        $pageError = $res['error'];
+    }
+} elseif ($seeAllKey !== '' && isset($catalogDefs[$seeAllKey])) {
+    $def = $catalogDefs[$seeAllKey];
+    $res = malGet($def['endpoint'], array_merge($def['params'], [
+        'limit'  => 36,
+        'fields' => $listFields,
+    ]));
+    if ($res['ok']) {
+        $items = [];
+        foreach ($res['data']['data'] ?? [] as $idx => $row) {
+            if (!empty($row['node'])) {
+                $rankNum = !empty($def['show_rank']) ? ($row['ranking']['rank'] ?? ($idx + 1)) : null;
+                $items[] = normalizeNode($row['node'], $rankNum !== null ? (int)$rankNum : null);
+            }
+        }
+        $sections[] = [
+            'key'     => $seeAllKey,
+            'title'   => $def['title'],
+            'items'   => $items,
+            'is_grid' => true,
+            'lazy'    => false,
+        ];
+    } else {
+        $pageError = $res['error'];
+    }
+} else {
+    $eagerBatch = [];
+    foreach ($catalogDefs as $key => $def) {
+        if ($def['eager']) {
+            $eagerBatch[$key] = [
+                'endpoint' => $def['endpoint'],
+                'params'   => array_merge($def['params'], ['limit' => 14, 'fields' => $listFields]),
+            ];
+        }
+    }
+
+    $batchResults = malGetMulti($eagerBatch);
+
+    foreach ($catalogDefs as $key => $def) {
+        if ($def['eager']) {
+            $res = $batchResults[$key] ?? ['ok' => false, 'error' => 'Failed', 'data' => []];
+            $items = [];
+            if ($res['ok']) {
+                foreach ($res['data']['data'] ?? [] as $idx => $row) {
+                    if (!empty($row['node'])) {
+                        $rankNum = !empty($def['show_rank']) ? ($row['ranking']['rank'] ?? ($idx + 1)) : null;
+                        $items[] = normalizeNode($row['node'], $rankNum !== null ? (int)$rankNum : null);
+                    }
+                }
+                if ($key === 'airing' && !empty($items)) {
+                    $heroSlides = array_slice($items, 0, 6);
+                }
+            } elseif ($pageError === null) {
+                $pageError = $res['error'];
+            }
+            $sections[] = [
+                'key'     => $key,
+                'title'   => $def['title'],
+                'items'   => $items,
+                'is_grid' => false,
+                'lazy'    => false,
+            ];
+        } else {
+            $sections[] = [
+                'key'     => $key,
+                'title'   => $def['title'],
+                'items'   => [],
+                'is_grid' => false,
+                'lazy'    => true,
+            ];
+        }
+    }
+}
+
+$baseUrl = strtok($_SERVER['REQUEST_URI'] ?? '?', '?') ?: '?';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniLab Catalog</title>
+  <style>
+    :root {
+      --bg: #141416;
+      --surface: #1d1e22;
+      --surface-2: #25272d;
+      --text: #ffffff;
+      --muted: #b8bec9;
+      --red: #e11d48;
+      --red-badge: #dc2626;
+      --pill-bg: #ffffff;
+      --pill-text: #111827;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Overlay Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(20, 20, 22, 0.88);
+      backdrop-filter: blur(12px);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .brand span { color: var(--red); }
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 340px;
+    }
+    .search-form input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .search-form input:focus { border-color: var(--red); }
+    .search-form button {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Top Hero Poster Slider (Screenshot Style) */
+    .hero-slider-wrap {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto 14px;
+      overflow: hidden;
+    }
+    .hero-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .hero-track::-webkit-scrollbar { display: none; }
+    .hero-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 360px;
+      scroll-snap-align: start;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(20, 20, 22, 0.18) 0%,
+        rgba(20, 20, 22, 0.42) 48%,
+        rgba(20, 20, 22, 0.98) 100%
+      );
+      pointer-events: none;
+    }
+    .hero-content {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 24px;
+      z-index: 3;
+      max-width: 640px;
+    }
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .hero-genres {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-play {
+      background: var(--red);
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-info {
+      background: rgba(20, 20, 22, 0.72);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero-dots {
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      z-index: 4;
+      display: flex;
+      gap: 6px;
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .hero-dot.active {
+      width: 18px;
+      background: var(--red);
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 6px 0 36px;
+    }
+    .alert {
+      margin: 0 18px 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(220, 38, 38, 0.15);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      color: #fecaca;
+      font-size: 0.86rem;
+    }
+
+    /* Section Row */
+    .catalog-section { margin-bottom: 24px; }
+    .section-header {
+      padding: 0 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #f9fafb;
+    }
+    .see-all {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #d93848;
+      white-space: nowrap;
+    }
+
+    /* Sideways Horizontal Slider */
+    .slider-wrap { position: relative; }
+    .poster-slider {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 18px 8px;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .poster-slider::-webkit-scrollbar { display: none; }
+
+    /* Full Grid for See All / Search */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 14px;
+      padding: 0 18px;
+    }
+
+    /* Poster Card */
+    .poster-card {
+      position: relative;
+      flex: 0 0 148px;
+      width: 148px;
+      aspect-ratio: 2 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      scroll-snap-align: start;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .poster-grid .poster-card { flex: unset; width: 100%; }
+    .poster-card:hover { transform: translateY(-2px); }
+    .poster-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .poster-card img.loaded { opacity: 1; }
+    .poster-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.9) 100%);
+      pointer-events: none;
+    }
+
+    /* Skeleton Shimmer for Lazy Rows */
+    .skeleton-card {
+      flex: 0 0 148px;
+      width: 148px;
+      aspect-ratio: 2 / 3;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Badges */
+    .badge-rating {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      line-height: 1.1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+    .badge-hd {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--red-badge);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      line-height: 1.1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+    .poster-rank {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      z-index: 2;
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+      pointer-events: none;
+    }
+    .poster-caption {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      z-index: 2;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Desktop Slider Arrows */
+    .scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(20, 20, 22, 0.85);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .slider-wrap:hover .scroll-btn,
+    .hero-slider-wrap:hover .scroll-btn { opacity: 1; }
+    .scroll-btn.prev { left: 8px; }
+    .scroll-btn.next { right: 8px; }
+    @media (hover: none) { .scroll-btn { display: none; } }
+
+    /* Detail + Suggestions Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #191a1e;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-top {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 18px;
+    }
+    .modal-top img {
+      width: 160px;
+      height: 238px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb;
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .suggestions-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .suggestions-box h4 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f9fafb;
+    }
+    .suggestions-box .poster-slider { padding: 2px 0 6px; }
+    .suggestions-box .poster-card { flex: 0 0 122px; width: 122px; }
+
+    @media (max-width: 600px) {
+      .hero-slide { height: 310px; }
+      .hero-title { font-size: 1.3rem; }
+      .poster-card, .skeleton-card { flex: 0 0 132px; width: 132px; }
+      .modal-top { grid-template-columns: 1fr; }
+      .modal-top img { width: 130px; height: 195px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a class="brand" href="<?= htmlspecialchars($baseUrl, ENT_QUOTES) ?>">
+    <span class="brand-mark">A</span>
+    Ani<span>Lab</span>
+  </a>
+  <form method="get" class="search-form">
+    <input type="search" name="q" placeholder="Search anime..." value="<?= htmlspecialchars($searchQuery, ENT_QUOTES) ?>" />
+    <button type="submit">Search</button>
+  </form>
+</header>
+
+<?php if (!empty($heroSlides) && $searchQuery === '' && $seeAllKey === ''): ?>
+  <div class="hero-slider-wrap">
+    <button type="button" class="scroll-btn prev" aria-label="Previous slide" onclick="slideHero(-1)">‹</button>
+    <div class="hero-track" id="heroTrack" onscroll="syncHeroDots()">
+      <?php foreach ($heroSlides as $idx => $slide): ?>
+        <div class="hero-slide" onclick="openAnimeDetail(<?= (int)$slide['id'] ?>)">
+          <?php if ($slide['image'] !== ''): ?>
+            <img src="<?= htmlspecialchars($slide['image'], ENT_QUOTES) ?>" alt="<?= htmlspecialchars($slide['title'], ENT_QUOTES) ?>" <?= $idx === 0 ? '' : 'loading="lazy"' ?> />
+          <?php endif; ?>
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <h1 class="hero-title"><?= htmlspecialchars($slide['title'], ENT_QUOTES) ?></h1>
+            <div class="hero-genres">
+              <?= htmlspecialchars(!empty($slide['genres']) ? implode(', ', $slide['genres']) : ($slide['type'] . ' · ' . ($slide['eps'] > 0 ? $slide['eps'] . ' Eps' : 'Airing')), ENT_QUOTES) ?>
+            </div>
+            <div class="hero-actions" onclick="event.stopPropagation()">
+              <button type="button" class="btn-play" onclick="openAnimeDetail(<?= (int)$slide['id'] ?>)">▶ Details</button>
+              <button type="button" class="btn-info" onclick="openAnimeDetail(<?= (int)$slide['id'] ?>)">+ Suggestions</button>
+            </div>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+    <button type="button" class="scroll-btn next" aria-label="Next slide" onclick="slideHero(1)">›</button>
+    <div class="hero-dots" id="heroDots">
+      <?php foreach ($heroSlides as $idx => $_): ?>
+        <button type="button" class="hero-dot <?= $idx === 0 ? 'active' : '' ?>" aria-label="Slide <?= $idx + 1 ?>" onclick="goToHeroSlide(<?= $idx ?>)"></button>
+      <?php endforeach; ?>
+    </div>
+  </div>
+<?php endif; ?>
+
+<main class="main">
+  <?php if ($pageError !== null): ?>
+    <div class="alert"><?= htmlspecialchars($pageError, ENT_QUOTES) ?></div>
+  <?php endif; ?>
+
+  <?php foreach ($sections as $sec): ?>
+    <section class="catalog-section" <?= $sec['lazy'] ? 'data-lazy-key="' . htmlspecialchars($sec['key'], ENT_QUOTES) . '"' : '' ?>>
+      <div class="section-header">
+        <h2 class="section-title"><?= htmlspecialchars($sec['title'], ENT_QUOTES) ?></h2>
+        <?php if ($sec['is_grid']): ?>
+          <a class="see-all" href="<?= htmlspecialchars($baseUrl, ENT_QUOTES) ?>">Back to Sliders</a>
+        <?php else: ?>
+          <a class="see-all" href="<?= htmlspecialchars($baseUrl . '?see_all=' . urlencode($sec['key']), ENT_QUOTES) ?>">See all</a>
+        <?php endif; ?>
+      </div>
+
+      <?php if ($sec['is_grid']): ?>
+        <div class="poster-grid">
+          <?php foreach ($sec['items'] as $anime): ?>
+            <div class="poster-card" title="<?= htmlspecialchars($anime['title'], ENT_QUOTES) ?>" onclick="openAnimeDetail(<?= (int)$anime['id'] ?>)">
+              <?php if ($anime['image'] !== ''): ?>
+                <img src="<?= htmlspecialchars($anime['image'], ENT_QUOTES) ?>" alt="<?= htmlspecialchars($anime['title'], ENT_QUOTES) ?>" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />
+              <?php endif; ?>
+              <span class="badge-rating"><?= htmlspecialchars($anime['rating'], ENT_QUOTES) ?></span>
+              <span class="badge-hd">HD</span>
+              <div class="poster-gradient"></div>
+              <?php if ($anime['rank'] !== null): ?>
+                <span class="poster-rank"><?= (int)$anime['rank'] ?></span>
+              <?php else: ?>
+                <div class="poster-caption"><?= htmlspecialchars($anime['title'], ENT_QUOTES) ?></div>
+              <?php endif; ?>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      <?php else: ?>
+        <div class="slider-wrap">
+          <button type="button" class="scroll-btn prev" aria-label="Scroll left" onclick="slideRow(this, -1)">‹</button>
+          <div class="poster-slider">
+            <?php if ($sec['lazy']): ?>
+              <?php for ($s = 0; $s < 8; $s++): ?>
+                <div class="skeleton-card"></div>
+              <?php endfor; ?>
+            <?php else: ?>
+              <?php foreach ($sec['items'] as $anime): ?>
+                <div class="poster-card" title="<?= htmlspecialchars($anime['title'], ENT_QUOTES) ?>" onclick="openAnimeDetail(<?= (int)$anime['id'] ?>)">
+                  <?php if ($anime['image'] !== ''): ?>
+                    <img src="<?= htmlspecialchars($anime['image'], ENT_QUOTES) ?>" alt="<?= htmlspecialchars($anime['title'], ENT_QUOTES) ?>" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />
+                  <?php endif; ?>
+                  <span class="badge-rating"><?= htmlspecialchars($anime['rating'], ENT_QUOTES) ?></span>
+                  <span class="badge-hd">HD</span>
+                  <div class="poster-gradient"></div>
+                  <?php if ($anime['rank'] !== null): ?>
+                    <span class="poster-rank"><?= (int)$anime['rank'] ?></span>
+                  <?php else: ?>
+                    <div class="poster-caption"><?= htmlspecialchars($anime['title'], ENT_QUOTES) ?></div>
+                  <?php endif; ?>
+                </div>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </div>
+          <button type="button" class="scroll-btn next" aria-label="Scroll right" onclick="slideRow(this, 1)">›</button>
+        </div>
+      <?php endif; ?>
+    </section>
+  <?php endforeach; ?>
+</main>
+
+<!-- Anime Detail & Suggestions Modal -->
+<div id="detailModal" class="modal-backdrop" onclick="if (event.target === this) closeModal()">
+  <div class="modal-card" id="modalContent"></div>
+</div>
+
+<script>
+  const BASE_URL = <?= json_encode($baseUrl) ?>;
+
+  function escHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str ?? '';
+    return d.innerHTML;
+  }
+
+  function renderPosterCard(item) {
+    const imgTag = item.image
+      ? `<img src="${escHtml(item.image)}" alt="${escHtml(item.title)}" loading="lazy" decoding="async" onload="this.classList.add('loaded')" />`
+      : '';
+    const bottomEl = item.rank
+      ? `<span class="poster-rank">${Number(item.rank)}</span>`
+      : `<div class="poster-caption">${escHtml(item.title)}</div>`;
+    return `
+      <div class="poster-card" title="${escHtml(item.title)}" onclick="openAnimeDetail(${Number(item.id)})">
+        ${imgTag}
+        <span class="badge-rating">${escHtml(item.rating || 'PG-13')}</span>
+        <span class="badge-hd">HD</span>
+        <div class="poster-gradient"></div>
+        ${bottomEl}
+      </div>
+    `;
+  }
+
+  function slideRow(btn, dir) {
+    const slider = btn.parentElement.querySelector('.poster-slider');
+    if (slider) {
+      slider.scrollBy({ left: dir * 480, behavior: 'smooth' });
+    }
+  }
+
+  // Top Hero Poster Slider Controls
+  let heroTimer = null;
+  function getHeroSlideCount() {
+    const track = document.getElementById('heroTrack');
+    return track ? track.children.length : 0;
+  }
+  function goToHeroSlide(index) {
+    const track = document.getElementById('heroTrack');
+    const count = getHeroSlideCount();
+    if (!track || count === 0) return;
+    const targetIdx = ((index % count) + count) % count;
+    track.scrollTo({ left: targetIdx * track.clientWidth, behavior: 'smooth' });
+    updateHeroDotUI(targetIdx);
+  }
+  function slideHero(dir) {
+    const track = document.getElementById('heroTrack');
+    const count = getHeroSlideCount();
+    if (!track || count === 0 || track.clientWidth === 0) return;
+    const cur = Math.round(track.scrollLeft / track.clientWidth);
+    goToHeroSlide(cur + dir);
+  }
+  function updateHeroDotUI(activeIdx) {
+    const dots = document.querySelectorAll('#heroDots .hero-dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+  }
+  function syncHeroDots() {
+    const track = document.getElementById('heroTrack');
+    if (!track || track.clientWidth === 0) return;
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    updateHeroDotUI(idx);
+  }
+  if (getHeroSlideCount() > 1) {
+    heroTimer = setInterval(() => slideHero(1), 5000);
+    const heroWrap = document.querySelector('.hero-slider-wrap');
+    if (heroWrap) {
+      heroWrap.addEventListener('pointerenter', () => clearInterval(heroTimer));
+      heroWrap.addEventListener('pointerleave', () => {
+        heroTimer = setInterval(() => slideHero(1), 5000);
+      });
+    }
+  }
+
+  // IntersectionObserver for Lazy Loading Catalog Rows
+  const lazySections = document.querySelectorAll('section[data-lazy-key]');
+  if ('IntersectionObserver' in window) {
+    const rowObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const sec = entry.target;
+        const key = sec.getAttribute('data-lazy-key');
+        obs.unobserve(sec);
+        loadLazyRow(sec, key);
+      });
+    }, { rootMargin: '250px 0px' });
+
+    lazySections.forEach(sec => rowObserver.observe(sec));
+  } else {
+    lazySections.forEach(sec => loadLazyRow(sec, sec.getAttribute('data-lazy-key')));
+  }
+
+  async function loadLazyRow(sec, key) {
+    const slider = sec.querySelector('.poster-slider');
+    if (!slider || !key) return;
+    try {
+      const res = await fetch(`${BASE_URL}?ajax=catalog&key=${encodeURIComponent(key)}`);
+      const json = await res.json();
+      if (json.ok && Array.isArray(json.items)) {
+        slider.innerHTML = json.items.map(renderPosterCard).join('');
+      } else {
+        slider.innerHTML = `<div style="color:#9ca3af;font-size:0.85rem;">Unable to load catalog.</div>`;
+      }
+    } catch (e) {
+      slider.innerHTML = `<div style="color:#9ca3af;font-size:0.85rem;">Network error loading row.</div>`;
+    }
+  }
+
+  // Click Poster -> Open Detail Modal + Suggestions Below
+  const detailCache = new Map();
+
+  async function openAnimeDetail(id) {
+    const modal = document.getElementById('detailModal');
+    const content = document.getElementById('modalContent');
+    modal.classList.add('open');
+    modal.scrollTop = 0;
+
+    if (detailCache.has(id)) {
+      renderDetailModal(detailCache.get(id));
+      return;
+    }
+
+    content.innerHTML = `<div style="padding:36px;text-align:center;color:#9ca3af;">Loading details &amp; suggestions...</div>`;
+
+    try {
+      const res = await fetch(`${BASE_URL}?ajax=detail&id=${encodeURIComponent(id)}`);
+      const json = await res.json();
+      if (!json.ok) {
+        content.innerHTML = `<div style="padding:20px;color:#fecaca;">${escHtml(json.error || 'Failed to load details.')}</div>`;
+        return;
+      }
+      detailCache.set(id, json);
+      renderDetailModal(json);
+    } catch (e) {
+      content.innerHTML = `<div style="padding:20px;color:#fecaca;">Network error loading anime details.</div>`;
+    }
+  }
+
+  function renderDetailModal(data) {
+    const a = data.anime;
+    const suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+    const content = document.getElementById('modalContent');
+
+    const genresHtml = (a.genres || []).map(g => `<span class="pill">${escHtml(g)}</span>`).join('');
+    const studiosHtml = (a.studios && a.studios.length)
+      ? `<span class="pill">${escHtml(a.studios.join(', '))}</span>`
+      : '';
+
+    const suggestionsHtml = suggestions.length
+      ? `
+        <div class="suggestions-box">
+          <h4>More Like This</h4>
+          <div class="slider-wrap">
+            <button type="button" class="scroll-btn prev" onclick="slideRow(this, -1)">‹</button>
+            <div class="poster-slider">
+              ${suggestions.map(renderPosterCard).join('')}
+            </div>
+            <button type="button" class="scroll-btn next" onclick="slideRow(this, 1)">›</button>
+          </div>
+        </div>
+      `
+      : '';
+
+    content.innerHTML = `
+      <div class="modal-top">
+        <div>
+          ${a.image ? `<img src="${escHtml(a.image)}" alt="${escHtml(a.title)}" />` : ''}
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <h3 style="margin:0;font-size:1.2rem;line-height:1.3;">${escHtml(a.title)}</h3>
+            <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+          </div>
+          <div class="pills">
+            <span class="pill" style="background:#fff;color:#111;font-weight:800;">${escHtml(a.rating)}</span>
+            <span class="pill" style="background:#dc2626;color:#fff;font-weight:800;">HD</span>
+            ${a.mean ? `<span class="pill">★ ${escHtml(a.mean)}</span>` : ''}
+            <span class="pill">${escHtml(a.type)}</span>
+            <span class="pill">${a.eps ? escHtml(a.eps + ' Eps') : '? Eps'}</span>
+            ${studiosHtml}
+          </div>
+          ${genresHtml ? `<div class="pills">${genresHtml}</div>` : ''}
+          <p style="margin:0;font-size:0.86rem;line-height:1.55;color:#d1d5db;white-space:pre-line;">
+            ${escHtml(a.synopsis)}
+          </p>
+        </div>
+      </div>
+      ${suggestionsHtml}
+    `;
+  }
+
+  function closeModal() {
+    document.getElementById('detailModal').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>

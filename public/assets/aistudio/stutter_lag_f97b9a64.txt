@@ -1,0 +1,348 @@
+[2026-12-06 00:04:10.938] LOGGING_ENABLED device=samsung SM-N950F sdk=28 heap=6/256MB dir=/storage/emulated/0/Android/data/com.example/files/log
+[2026-12-06 00:04:11.071] STUTTER screen=PROFILE fastScroll=false scroll=idle total=63.4ms cause=ANIMATION [layout=0.4 draw=18.9 sync=0.2 gpu=5.3 anim=36.5 input=0.0 swap=1.4] firstDraw=false heap=7/256MB
+[2026-12-06 00:04:11.077] STUTTER screen=PROFILE fastScroll=false scroll=idle total=64.2ms cause=ANIMATION [layout=0.7 draw=6.9 sync=0.2 gpu=2.9 anim=10.2 input=0.1 swap=1.8] firstDraw=false heap=7/256MB
+[2026-12-06 00:04:11.109] STUTTER screen=PROFILE fastScroll=false scroll=idle total=43.6ms cause=DRAW [layout=0.5 draw=7.8 sync=0.2 gpu=7.3 anim=2.6 input=0.1 swap=1.5] firstDraw=false heap=7/256MB
+[2026-12-06 00:04:17.590] LOGGING_ENABLED device=samsung SM-N950F sdk=28 heap=3/256MB dir=/storage/emulated/0/Android/data/com.example/files/log
+[2026-12-06 00:04:18.689] LOGGING_DISABLED
+[2026-12-06 00:04:18.861] LOGGING_ENABLED device=samsung SM-N950F sdk=28 heap=5/256MB dir=/storage/emulated/0/Android/data/com.example/files/log
+[2026-12-06 00:04:18.909] SEVERE_LAG screen=SPLASH fastScroll=false scroll=idle total=1256.8ms cause=ANIMATION [layout=0.6 draw=11.3 sync=0.1 gpu=5.1 anim=18.9 input=0.1 swap=1.6] firstDraw=false heap=5/256MB
+[2026-12-06 00:04:19.015] STUTTER screen=SPLASH fastScroll=false scroll=idle total=95.2ms cause=ANIMATION [layout=1.9 draw=0.4 sync=0.1 gpu=1.1 anim=14.1 input=0.1 swap=1.3] firstDraw=false heap=6/256MB
+[2026-12-06 00:04:19.051] STUTTER screen=SPLASH fastScroll=false scroll=idle total=40.6ms cause=ANIMATION [layout=0.3 draw=0.1 sync=0.0 gpu=0.8 anim=11.0 input=0.1 swap=1.2] firstDraw=false heap=6/256MB
+[2026-12-06 00:04:19.218] JANK screen=SPLASH fastScroll=false scroll=idle total=24.2ms cause=ANIMATION [layout=0.3 draw=0.1 sync=0.0 gpu=0.9 anim=9.6 input=0.1 swap=1.1] firstDraw=false heap=7/256MB
+[2026-12-06 00:04:19.510] STUTTER screen=HOME fastScroll=false scroll=idle total=76.1ms cause=ANIMATION [layout=0.5 draw=0.1 sync=0.0 gpu=1.0 anim=63.5 input=0.1 swap=1.8] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:20.406] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=952.2ms cause=DRAW [layout=0.4 draw=710.9 sync=0.1 gpu=13.0 anim=153.7 input=0.1 swap=1.6] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:20.429] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=903.4ms cause=ANIMATION [layout=0.6 draw=0.6 sync=0.1 gpu=3.1 anim=12.9 input=0.1 swap=1.6] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:20.478] STUTTER screen=HOME fastScroll=false scroll=idle total=46.4ms cause=ANIMATION [layout=0.4 draw=6.3 sync=0.1 gpu=2.3 anim=23.4 input=0.0 swap=1.9] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:20.502] STUTTER screen=HOME fastScroll=false scroll=idle total=60.1ms cause=ANIMATION [layout=0.5 draw=4.1 sync=0.1 gpu=2.0 anim=12.4 input=0.1 swap=1.5] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:20.650] STUTTER screen=HOME fastScroll=false scroll=idle total=87.8ms cause=DRAW [layout=0.3 draw=43.0 sync=0.3 gpu=10.5 anim=30.7 input=0.0 swap=1.8] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:20.655] STUTTER screen=HOME fastScroll=false scroll=idle total=61.8ms cause=ANIMATION [layout=0.7 draw=2.7 sync=0.1 gpu=2.4 anim=9.1 input=0.0 swap=1.7] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:21.573] SEVERE_LAG screen=HOME fastScroll=false scroll=0px/s(idx=0) total=291.8ms cause=DRAW [layout=0.7 draw=22.3 sync=0.1 gpu=3.0 anim=2.8 input=0.1 swap=1.5] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:21.579] SCROLL_END screen=HOME frames=1 jank24ms=0 stutter40ms=0 severe100ms=1 maxFrame=291.8ms lastSpeed=idle
+[2026-12-06 00:04:21.645] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=198.1ms cause=ANIMATION [layout=0.7 draw=23.0 sync=0.2 gpu=3.2 anim=29.2 input=0.1 swap=2.4] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:21.648] STUTTER screen=HOME fastScroll=false scroll=idle total=55.8ms cause=DRAW [layout=0.5 draw=2.5 sync=0.1 gpu=1.6 anim=0.0 input=0.1 swap=1.7] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:21.793] STUTTER screen=HOME fastScroll=false scroll=0px/s(idx=2) total=45.4ms cause=INPUT [layout=1.3 draw=10.2 sync=0.2 gpu=3.2 anim=0.0 input=12.4 swap=1.7] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:21.848] STUTTER screen=HOME fastScroll=false scroll=0px/s(idx=2) total=46.4ms cause=DRAW [layout=1.1 draw=4.1 sync=0.2 gpu=3.8 anim=4.0 input=0.1 swap=1.9] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:21.855] SCROLL_END screen=HOME frames=3 jank24ms=1 stutter40ms=2 severe100ms=0 maxFrame=46.4ms lastSpeed=idle
+[2026-12-06 00:04:22.026] JANK screen=HOME fastScroll=false scroll=0px/s(idx=2) total=30.4ms cause=DRAW [layout=1.2 draw=12.2 sync=0.2 gpu=3.2 anim=0.0 input=0.3 swap=1.7] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:22.080] FAST_SCROLL_START screen=HOME speed=10145px/s(idx=1) heap=11/256MB
+[2026-12-06 00:04:22.163] SEVERE_LAG screen=HOME fastScroll=true scroll=10145px/s(idx=1) total=100.8ms cause=ANIMATION [layout=1.0 draw=35.1 sync=0.2 gpu=3.5 anim=44.6 input=7.4 swap=2.6] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:22.288] SEVERE_LAG screen=HOME fastScroll=false scroll=1490px/s(idx=1) total=161.6ms cause=ANIMATION [layout=1.4 draw=7.8 sync=0.1 gpu=3.0 anim=22.1 input=0.1 swap=1.6] firstDraw=false heap=7/256MB
+[2026-12-06 00:04:22.360] SCROLL_END screen=HOME frames=4 jank24ms=2 stutter40ms=0 severe100ms=2 maxFrame=161.6ms lastSpeed=idle
+[2026-12-06 00:04:22.373] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=159.8ms cause=DRAW [layout=0.7 draw=34.5 sync=0.2 gpu=2.5 anim=17.4 input=0.1 swap=1.1] firstDraw=false heap=7/256MB
+[2026-12-06 00:04:22.387] STUTTER screen=HOME fastScroll=false scroll=idle total=78.6ms cause=DRAW [layout=0.5 draw=2.1 sync=0.1 gpu=1.7 anim=0.0 input=0.1 swap=1.1] firstDraw=false heap=7/256MB
+[2026-12-06 00:04:22.554] SEVERE_LAG screen=HOME fastScroll=false scroll=1136px/s(idx=0) total=109.9ms cause=ANIMATION [layout=0.7 draw=17.8 sync=0.1 gpu=2.0 anim=83.8 input=2.9 swap=1.5] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:22.561] FAST_SCROLL_START screen=HOME speed=4205px/s(idx=0) heap=8/256MB
+[2026-12-06 00:04:22.573] SEVERE_LAG screen=HOME fastScroll=true scroll=4205px/s(idx=0) total=115.3ms cause=ANIMATION [layout=0.5 draw=3.9 sync=0.1 gpu=2.3 anim=9.2 input=0.1 swap=1.1] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:22.670] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=0 severe100ms=2 maxFrame=115.3ms lastSpeed=idle
+[2026-12-06 00:04:22.671] FAST_SCROLL_START screen=HOME speed=2810px/s(idx=0) heap=8/256MB
+[2026-12-06 00:04:22.673] STUTTER screen=HOME fastScroll=true scroll=2810px/s(idx=0) total=97.4ms cause=ANIMATION [layout=0.5 draw=15.1 sync=0.1 gpu=2.4 anim=76.2 input=0.1 swap=1.9] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:22.689] SCROLL_END screen=HOME frames=1 jank24ms=0 stutter40ms=1 severe100ms=0 maxFrame=97.4ms lastSpeed=idle
+[2026-12-06 00:04:22.691] STUTTER screen=HOME fastScroll=false scroll=idle total=99.4ms cause=ANIMATION [layout=0.4 draw=2.8 sync=0.2 gpu=1.8 anim=8.6 input=0.1 swap=1.4] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:22.867] JANK screen=HOME fastScroll=false scroll=idle total=32.1ms cause=ANIMATION [layout=0.7 draw=3.0 sync=0.2 gpu=3.4 anim=13.7 input=8.7 swap=1.8] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:23.105] SEVERE_LAG screen=HOME fastScroll=false scroll=2339px/s(idx=1) total=186.5ms cause=ANIMATION [layout=0.5 draw=16.0 sync=0.2 gpu=3.1 anim=107.3 input=0.1 swap=1.9] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:23.120] SCROLL_END screen=HOME frames=1 jank24ms=0 stutter40ms=0 severe100ms=1 maxFrame=186.5ms lastSpeed=idle
+[2026-12-06 00:04:23.129] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=117.9ms cause=ANIMATION [layout=0.4 draw=31.2 sync=0.2 gpu=3.2 anim=63.5 input=0.1 swap=1.4] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:23.153] FAST_SCROLL_START screen=HOME speed=6600px/s(idx=0) heap=9/256MB
+[2026-12-06 00:04:23.157] SEVERE_LAG screen=HOME fastScroll=true scroll=6600px/s(idx=0) total=126.0ms cause=INPUT [layout=0.3 draw=3.8 sync=0.1 gpu=1.9 anim=1.9 input=4.1 swap=1.1] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:23.224] SCROLL_END screen=HOME frames=1 jank24ms=0 stutter40ms=0 severe100ms=1 maxFrame=125.9ms lastSpeed=idle
+[2026-12-06 00:04:23.244] STUTTER screen=HOME fastScroll=false scroll=1958px/s(idx=0) total=84.0ms cause=ANIMATION [layout=0.4 draw=12.2 sync=0.1 gpu=1.9 anim=62.8 input=2.6 swap=1.7] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:23.249] FAST_SCROLL_START screen=HOME speed=9800px/s(idx=0) heap=9/256MB
+[2026-12-06 00:04:23.259] STUTTER screen=HOME fastScroll=true scroll=9800px/s(idx=0) total=84.3ms cause=ANIMATION [layout=0.4 draw=2.5 sync=0.1 gpu=2.0 anim=6.6 input=0.0 swap=1.5] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:23.336] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=84.2ms lastSpeed=idle
+[2026-12-06 00:04:23.338] STUTTER screen=HOME fastScroll=false scroll=2181px/s(idx=0) total=80.0ms cause=ANIMATION [layout=0.4 draw=12.7 sync=0.1 gpu=1.9 anim=59.8 input=0.1 swap=1.9] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:23.352] SCROLL_END screen=HOME frames=1 jank24ms=0 stutter40ms=1 severe100ms=0 maxFrame=80.0ms lastSpeed=idle
+[2026-12-06 00:04:23.353] STUTTER screen=HOME fastScroll=false scroll=idle total=78.8ms cause=ANIMATION [layout=0.4 draw=2.5 sync=0.2 gpu=1.8 anim=7.2 input=0.1 swap=1.4] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:23.553] JANK screen=HOME fastScroll=false scroll=idle total=29.1ms cause=ANIMATION [layout=0.7 draw=0.2 sync=0.2 gpu=4.0 anim=12.8 input=8.3 swap=2.0] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:23.663] FAST_SCROLL_START screen=HOME speed=4082px/s(idx=1) heap=10/256MB
+[2026-12-06 00:04:23.696] SEVERE_LAG screen=HOME fastScroll=true scroll=4082px/s(idx=1) total=166.7ms cause=ANIMATION [layout=0.5 draw=19.9 sync=0.2 gpu=3.2 anim=103.6 input=5.9 swap=2.1] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:23.795] SEVERE_LAG screen=HOME fastScroll=false scroll=125px/s(idx=1) total=142.0ms cause=ANIMATION [layout=0.5 draw=2.2 sync=0.2 gpu=2.7 anim=10.0 input=0.1 swap=1.9] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:23.802] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=0 severe100ms=2 maxFrame=166.6ms lastSpeed=idle
+[2026-12-06 00:04:23.803] STUTTER screen=HOME fastScroll=false scroll=idle total=91.1ms cause=ANIMATION [layout=0.3 draw=23.9 sync=0.2 gpu=2.7 anim=56.6 input=0.1 swap=1.1] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:23.807] FAST_SCROLL_START screen=HOME speed=8787px/s(idx=0) heap=11/256MB
+[2026-12-06 00:04:23.824] STUTTER screen=HOME fastScroll=false scroll=idle total=95.7ms cause=ANIMATION [layout=0.4 draw=1.7 sync=0.1 gpu=1.7 anim=6.4 input=0.1 swap=1.0] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:24.107] JANK screen=HOME fastScroll=false scroll=1007px/s(idx=0) total=27.0ms cause=INPUT [layout=0.7 draw=5.1 sync=0.2 gpu=4.2 anim=5.4 input=7.6 swap=1.7] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:24.124] FAST_SCROLL_START screen=HOME speed=6000px/s(idx=0) heap=11/256MB
+[2026-12-06 00:04:24.132] SEVERE_LAG screen=HOME fastScroll=true scroll=6000px/s(idx=0) total=153.8ms cause=ANIMATION [layout=0.7 draw=21.8 sync=0.2 gpu=3.4 anim=115.3 input=4.5 swap=2.1] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:24.137] SEVERE_LAG screen=HOME fastScroll=false scroll=76px/s(idx=0) total=162.2ms cause=ANIMATION [layout=0.5 draw=3.1 sync=0.2 gpu=3.0 anim=10.9 input=0.1 swap=1.5] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:24.230] SCROLL_END screen=HOME frames=3 jank24ms=1 stutter40ms=0 severe100ms=2 maxFrame=162.1ms lastSpeed=idle
+[2026-12-06 00:04:24.231] FAST_SCROLL_START screen=HOME speed=7062px/s(idx=1) heap=12/256MB
+[2026-12-06 00:04:24.233] STUTTER screen=HOME fastScroll=true scroll=7062px/s(idx=1) total=89.9ms cause=ANIMATION [layout=0.4 draw=13.5 sync=0.2 gpu=2.1 anim=71.9 input=0.1 swap=1.1] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:24.248] STUTTER screen=HOME fastScroll=true scroll=7062px/s(idx=1) total=87.3ms cause=ANIMATION [layout=0.4 draw=1.7 sync=0.1 gpu=1.7 anim=6.6 input=0.1 swap=1.1] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:24.251] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=89.8ms lastSpeed=idle
+[2026-12-06 00:04:24.639] JANK screen=HOME fastScroll=false scroll=idle total=26.0ms cause=DRAW [layout=0.8 draw=7.3 sync=0.5 gpu=4.0 anim=0.0 input=0.3 swap=1.7] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:24.748] FAST_SCROLL_START screen=HOME speed=3322px/s(idx=0) heap=12/256MB
+[2026-12-06 00:04:24.759] STUTTER screen=HOME fastScroll=true scroll=3322px/s(idx=0) total=76.3ms cause=ANIMATION [layout=0.8 draw=9.1 sync=0.2 gpu=4.9 anim=49.7 input=5.7 swap=2.5] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:24.818] STUTTER screen=HOME fastScroll=true scroll=3322px/s(idx=0) total=91.2ms cause=ANIMATION [layout=0.7 draw=4.2 sync=0.2 gpu=6.1 anim=13.0 input=0.1 swap=2.1] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:24.879] STUTTER screen=HOME fastScroll=true scroll=6148px/s(idx=1) total=65.4ms cause=ANIMATION [layout=0.9 draw=8.1 sync=0.2 gpu=4.1 anim=43.7 input=0.1 swap=2.0] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:24.886] SEVERE_LAG screen=HOME fastScroll=true scroll=6148px/s(idx=1) total=110.4ms cause=ANIMATION [layout=0.9 draw=10.9 sync=0.2 gpu=4.2 anim=43.4 input=0.1 swap=2.7] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:24.991] SEVERE_LAG screen=HOME fastScroll=true scroll=14245px/s(idx=4) total=128.0ms cause=ANIMATION [layout=1.0 draw=9.2 sync=0.2 gpu=4.9 anim=42.7 input=0.1 swap=2.5] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:24.999] STUTTER screen=HOME fastScroll=true scroll=14245px/s(idx=4) total=89.1ms cause=ANIMATION [layout=0.6 draw=6.6 sync=0.3 gpu=3.9 anim=30.8 input=0.1 swap=2.4] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:25.063] STUTTER screen=HOME fastScroll=true scroll=29733px/s(idx=5) total=62.6ms cause=ANIMATION [layout=0.6 draw=2.6 sync=0.2 gpu=3.0 anim=8.8 input=0.1 swap=1.7] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:25.069] STUTTER screen=HOME fastScroll=true scroll=29733px/s(idx=5) total=59.2ms cause=ANIMATION [layout=0.6 draw=6.8 sync=0.2 gpu=3.2 anim=36.1 input=0.1 swap=1.9] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:25.086] FAST_SCROLL_START screen=HOME speed=36538px/s(idx=6) heap=13/256MB
+[2026-12-06 00:04:25.095] STUTTER screen=HOME fastScroll=true scroll=36538px/s(idx=6) total=63.4ms cause=ANIMATION [layout=0.5 draw=1.7 sync=0.2 gpu=2.4 anim=8.8 input=0.1 swap=1.4] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:25.136] STUTTER screen=HOME fastScroll=false scroll=1466px/s(idx=6) total=42.3ms cause=ANIMATION [layout=0.4 draw=3.8 sync=0.1 gpu=2.4 anim=24.0 input=0.0 swap=1.2] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:25.142] FAST_SCROLL_START screen=HOME speed=7250px/s(idx=6) heap=13/256MB
+[2026-12-06 00:04:25.197] FAST_SCROLL_START screen=HOME speed=3090px/s(idx=7) heap=13/256MB
+[2026-12-06 00:04:25.238] FAST_SCROLL_START screen=HOME speed=3666px/s(idx=7) heap=14/256MB
+[2026-12-06 00:04:25.287] FAST_SCROLL_START screen=HOME speed=43000px/s(idx=8) heap=14/256MB
+[2026-12-06 00:04:25.333] FAST_SCROLL_START screen=HOME speed=3571px/s(idx=8) heap=14/256MB
+[2026-12-06 00:04:25.501] FAST_SCROLL_START screen=HOME speed=32421px/s(idx=9) heap=7/256MB
+[2026-12-06 00:04:25.543] JANK screen=HOME fastScroll=false scroll=500px/s(idx=9) total=26.4ms cause=DRAW [layout=0.5 draw=6.1 sync=0.2 gpu=3.6 anim=2.8 input=0.3 swap=1.5] firstDraw=false heap=7/256MB
+[2026-12-06 00:04:25.645] FAST_SCROLL_START screen=HOME speed=15464px/s(idx=1) heap=7/256MB
+[2026-12-06 00:04:25.653] STUTTER screen=HOME fastScroll=true scroll=15464px/s(idx=1) total=73.9ms cause=ANIMATION [layout=0.7 draw=6.5 sync=0.2 gpu=3.7 anim=41.4 input=4.9 swap=2.2] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:25.658] STUTTER screen=HOME fastScroll=false scroll=2200px/s(idx=9) total=65.8ms cause=ANIMATION [layout=0.5 draw=2.7 sync=0.2 gpu=3.3 anim=14.0 input=0.0 swap=1.7] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:25.712] FAST_SCROLL_START screen=HOME speed=5820px/s(idx=2) heap=8/256MB
+[2026-12-06 00:04:25.741] STUTTER screen=HOME fastScroll=true scroll=5820px/s(idx=2) total=56.4ms cause=ANIMATION [layout=0.5 draw=4.4 sync=0.2 gpu=4.8 anim=41.7 input=0.1 swap=2.9] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:25.746] FAST_SCROLL_START screen=HOME speed=12771px/s(idx=3) heap=8/256MB
+[2026-12-06 00:04:25.747] STUTTER screen=HOME fastScroll=true scroll=12771px/s(idx=3) total=70.7ms cause=ANIMATION [layout=0.4 draw=4.0 sync=0.2 gpu=2.7 anim=23.8 input=0.1 swap=1.6] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:25.780] SCROLL_END screen=HOME frames=43 jank24ms=6 stutter40ms=12 severe100ms=2 maxFrame=128.0ms lastSpeed=idle
+[2026-12-06 00:04:25.780] FAST_SCROLL_START screen=HOME speed=11823px/s(idx=4) heap=8/256MB
+[2026-12-06 00:04:25.781] STUTTER screen=HOME fastScroll=true scroll=11823px/s(idx=4) total=53.9ms cause=ANIMATION [layout=0.3 draw=3.5 sync=0.1 gpu=2.7 anim=22.5 input=0.1 swap=1.1] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:25.827] STUTTER screen=HOME fastScroll=true scroll=17521px/s(idx=5) total=46.4ms cause=ANIMATION [layout=0.3 draw=3.5 sync=0.1 gpu=2.5 anim=14.6 input=0.1 swap=1.2] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:26.017] SCROLL_END screen=HOME frames=14 jank24ms=3 stutter40ms=2 severe100ms=0 maxFrame=53.9ms lastSpeed=idle
+[2026-12-06 00:04:26.377] FAST_SCROLL_START screen=HOME speed=4454px/s(idx=2) heap=9/256MB
+[2026-12-06 00:04:26.389] JANK screen=HOME fastScroll=true scroll=4454px/s(idx=2) total=28.7ms cause=ANIMATION [layout=0.4 draw=3.3 sync=0.2 gpu=3.6 anim=3.9 input=3.2 swap=2.2] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:26.452] SCROLL_END screen=HOME frames=1 jank24ms=1 stutter40ms=0 severe100ms=0 maxFrame=28.6ms lastSpeed=idle
+[2026-12-06 00:04:26.455] FAST_SCROLL_START screen=HOME speed=8189px/s(idx=1) heap=9/256MB
+[2026-12-06 00:04:26.539] STUTTER screen=HOME fastScroll=true scroll=8189px/s(idx=1) total=96.4ms cause=ANIMATION [layout=0.3 draw=10.2 sync=0.1 gpu=2.3 anim=67.2 input=0.1 swap=1.6] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:26.546] SCROLL_END screen=HOME frames=1 jank24ms=0 stutter40ms=1 severe100ms=0 maxFrame=96.4ms lastSpeed=idle
+[2026-12-06 00:04:26.552] STUTTER screen=HOME fastScroll=false scroll=idle total=84.7ms cause=ANIMATION [layout=0.3 draw=19.4 sync=0.2 gpu=2.8 anim=49.9 input=0.0 swap=1.7] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:26.555] FAST_SCROLL_START screen=HOME speed=6390px/s(idx=0) heap=10/256MB
+[2026-12-06 00:04:26.565] STUTTER screen=HOME fastScroll=false scroll=idle total=89.7ms cause=ANIMATION [layout=0.2 draw=0.5 sync=0.1 gpu=2.4 anim=3.7 input=0.0 swap=1.2] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:27.045] SEVERE_LAG screen=HOME fastScroll=false scroll=895px/s(idx=0) total=132.5ms cause=ANIMATION [layout=0.4 draw=16.7 sync=0.2 gpu=3.5 anim=103.5 input=4.6 swap=3.0] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:27.052] FAST_SCROLL_START screen=HOME speed=7852px/s(idx=0) heap=10/256MB
+[2026-12-06 00:04:27.068] SEVERE_LAG screen=HOME fastScroll=true scroll=7852px/s(idx=0) total=137.7ms cause=ANIMATION [layout=0.4 draw=1.9 sync=0.2 gpu=4.2 anim=8.3 input=0.1 swap=1.6] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:27.152] SCROLL_END screen=HOME frames=4 jank24ms=0 stutter40ms=0 severe100ms=2 maxFrame=137.7ms lastSpeed=idle
+[2026-12-06 00:04:27.159] STUTTER screen=HOME fastScroll=false scroll=1646px/s(idx=0) total=78.6ms cause=ANIMATION [layout=0.3 draw=8.8 sync=0.1 gpu=2.6 anim=61.8 input=0.1 swap=1.6] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:27.161] FAST_SCROLL_START screen=HOME speed=149111px/s(idx=2) heap=11/256MB
+[2026-12-06 00:04:27.166] STUTTER screen=HOME fastScroll=true scroll=149111px/s(idx=2) total=70.6ms cause=ANIMATION [layout=0.2 draw=1.7 sync=0.2 gpu=1.9 anim=4.2 input=0.1 swap=1.5] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:27.175] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=78.5ms lastSpeed=idle
+[2026-12-06 00:04:27.254] FAST_SCROLL_START screen=HOME speed=17658px/s(idx=1) heap=11/256MB
+[2026-12-06 00:04:27.340] SCROLL_END screen=HOME frames=3 jank24ms=2 stutter40ms=0 severe100ms=0 maxFrame=39.8ms lastSpeed=idle
+[2026-12-06 00:04:27.340] STUTTER screen=HOME fastScroll=false scroll=idle total=46.0ms cause=ANIMATION [layout=0.2 draw=15.3 sync=0.2 gpu=2.0 anim=25.2 input=0.0 swap=1.1] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:27.342] FAST_SCROLL_START screen=HOME speed=13587px/s(idx=0) heap=12/256MB
+[2026-12-06 00:04:27.352] STUTTER screen=HOME fastScroll=false scroll=idle total=41.8ms cause=ANIMATION [layout=0.2 draw=1.0 sync=0.1 gpu=1.8 anim=3.4 input=0.0 swap=1.0] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:27.842] STUTTER screen=HOME fastScroll=false scroll=idle total=44.2ms cause=ANIMATION [layout=0.3 draw=3.6 sync=0.2 gpu=4.4 anim=25.1 input=7.4 swap=2.4] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:28.277] JANK screen=HOME fastScroll=false scroll=idle total=25.1ms cause=DRAW [layout=0.4 draw=4.4 sync=0.2 gpu=3.4 anim=3.0 input=0.2 swap=2.3] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:28.317] FAST_SCROLL_START screen=HOME speed=8461px/s(idx=0) heap=12/256MB
+[2026-12-06 00:04:28.392] FAST_SCROLL_START screen=HOME speed=23956px/s(idx=1) heap=12/256MB
+[2026-12-06 00:04:28.396] STUTTER screen=HOME fastScroll=true scroll=23956px/s(idx=1) total=58.0ms cause=ANIMATION [layout=0.4 draw=5.0 sync=0.2 gpu=5.8 anim=31.0 input=3.6 swap=2.7] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:28.402] STUTTER screen=HOME fastScroll=true scroll=23956px/s(idx=1) total=58.8ms cause=ANIMATION [layout=0.3 draw=0.1 sync=0.2 gpu=3.5 anim=10.8 input=0.0 swap=1.9] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:28.474] STUTTER screen=HOME fastScroll=true scroll=6762px/s(idx=2) total=43.9ms cause=ANIMATION [layout=0.3 draw=4.5 sync=0.2 gpu=4.0 anim=32.4 input=0.0 swap=1.6] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:28.481] STUTTER screen=HOME fastScroll=true scroll=13233px/s(idx=3) total=54.0ms cause=ANIMATION [layout=0.3 draw=4.1 sync=0.2 gpu=4.1 anim=18.0 input=0.1 swap=1.8] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:28.548] STUTTER screen=HOME fastScroll=true scroll=8204px/s(idx=4) total=72.6ms cause=ANIMATION [layout=0.3 draw=5.4 sync=0.2 gpu=3.7 anim=38.8 input=0.1 swap=1.8] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:28.570] STUTTER screen=HOME fastScroll=true scroll=39285px/s(idx=6) total=59.5ms cause=ANIMATION [layout=0.2 draw=3.0 sync=0.2 gpu=2.7 anim=14.2 input=0.1 swap=2.1] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:28.748] FAST_SCROLL_START screen=HOME speed=3263px/s(idx=11) heap=14/256MB
+[2026-12-06 00:04:28.809] JANK screen=HOME fastScroll=true scroll=19392px/s(idx=12) total=26.2ms cause=GPU_CMD [layout=0.3 draw=0.1 sync=0.2 gpu=2.9 anim=1.6 input=0.1 swap=1.8] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:28.939] JANK screen=HOME fastScroll=true scroll=6318px/s(idx=15) total=26.7ms cause=ANIMATION [layout=0.2 draw=3.3 sync=0.1 gpu=2.7 anim=16.7 input=0.0 swap=1.2] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:29.150] SCROLL_END screen=HOME frames=44 jank24ms=7 stutter40ms=6 severe100ms=0 maxFrame=72.5ms lastSpeed=idle
+[2026-12-06 00:04:29.213] FAST_SCROLL_START screen=HOME speed=4928px/s(idx=0) heap=7/256MB
+[2026-12-06 00:04:29.333] STUTTER screen=HOME fastScroll=false scroll=1901px/s(idx=0) total=62.7ms cause=ANIMATION [layout=0.2 draw=10.8 sync=0.1 gpu=1.9 anim=41.7 input=0.0 swap=1.7] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:29.335] SCROLL_END screen=HOME frames=1 jank24ms=0 stutter40ms=1 severe100ms=0 maxFrame=62.6ms lastSpeed=idle
+[2026-12-06 00:04:29.335] FAST_SCROLL_START screen=HOME speed=7370px/s(idx=0) heap=8/256MB
+[2026-12-06 00:04:29.341] STUTTER screen=HOME fastScroll=true scroll=7370px/s(idx=0) total=59.8ms cause=ANIMATION [layout=0.2 draw=7.3 sync=0.1 gpu=2.2 anim=38.6 input=0.0 swap=1.2] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:29.348] STUTTER screen=HOME fastScroll=true scroll=85142px/s(idx=1) total=51.2ms cause=ANIMATION [layout=0.2 draw=0.9 sync=0.1 gpu=2.4 anim=2.9 input=0.0 swap=1.5] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:29.368] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=59.8ms lastSpeed=idle
+[2026-12-06 00:04:29.733] FAST_SCROLL_START screen=HOME speed=5785px/s(idx=2) heap=8/256MB
+[2026-12-06 00:04:29.823] FAST_SCROLL_START screen=HOME speed=7307px/s(idx=1) heap=9/256MB
+[2026-12-06 00:04:29.855] SEVERE_LAG screen=HOME fastScroll=true scroll=3074px/s(idx=1) total=101.1ms cause=ANIMATION [layout=0.3 draw=12.7 sync=0.2 gpu=3.1 anim=76.0 input=3.2 swap=3.1] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:29.861] STUTTER screen=HOME fastScroll=true scroll=3074px/s(idx=1) total=99.9ms cause=ANIMATION [layout=0.2 draw=1.6 sync=0.2 gpu=3.5 anim=6.1 input=0.0 swap=2.6] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:29.966] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=1 severe100ms=1 maxFrame=101.1ms lastSpeed=idle
+[2026-12-06 00:04:29.967] STUTTER screen=HOME fastScroll=false scroll=idle total=88.5ms cause=ANIMATION [layout=0.1 draw=19.7 sync=0.2 gpu=2.6 anim=61.6 input=0.1 swap=1.4] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:29.969] FAST_SCROLL_START screen=HOME speed=8376px/s(idx=0) heap=9/256MB
+[2026-12-06 00:04:29.983] STUTTER screen=HOME fastScroll=false scroll=idle total=85.5ms cause=ANIMATION [layout=0.1 draw=0.7 sync=0.2 gpu=3.4 anim=3.5 input=0.0 swap=1.3] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:30.101] FAST_SCROLL_START screen=HOME speed=7000px/s(idx=0) heap=9/256MB
+[2026-12-06 00:04:30.218] STUTTER screen=HOME fastScroll=false scroll=2360px/s(idx=0) total=98.0ms cause=ANIMATION [layout=0.2 draw=11.3 sync=0.2 gpu=3.3 anim=74.8 input=2.9 swap=2.5] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:30.224] STUTTER screen=HOME fastScroll=false scroll=2360px/s(idx=0) total=96.4ms cause=ANIMATION [layout=0.2 draw=1.6 sync=0.2 gpu=3.8 anim=6.3 input=0.0 swap=1.6] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:30.299] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=98.0ms lastSpeed=idle
+[2026-12-06 00:04:30.299] FAST_SCROLL_START screen=HOME speed=3647px/s(idx=0) heap=10/256MB
+[2026-12-06 00:04:30.306] STUTTER screen=HOME fastScroll=true scroll=3647px/s(idx=0) total=75.3ms cause=ANIMATION [layout=0.2 draw=8.9 sync=0.2 gpu=3.2 anim=59.7 input=0.0 swap=2.2] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:30.309] STUTTER screen=HOME fastScroll=true scroll=155625px/s(idx=2) total=65.4ms cause=ANIMATION [layout=0.2 draw=0.8 sync=0.2 gpu=2.3 anim=4.0 input=0.0 swap=1.2] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:30.324] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=75.2ms lastSpeed=idle
+[2026-12-06 00:04:30.450] FAST_SCROLL_START screen=HOME speed=6785px/s(idx=2) heap=10/256MB
+[2026-12-06 00:04:30.520] FAST_SCROLL_START screen=HOME speed=9857px/s(idx=1) heap=11/256MB
+[2026-12-06 00:04:30.551] STUTTER screen=HOME fastScroll=false scroll=888px/s(idx=1) total=81.2ms cause=ANIMATION [layout=0.2 draw=13.2 sync=0.2 gpu=4.2 anim=55.9 input=3.3 swap=2.0] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:30.556] STUTTER screen=HOME fastScroll=false scroll=888px/s(idx=1) total=78.8ms cause=ANIMATION [layout=0.3 draw=1.8 sync=0.2 gpu=3.7 anim=6.6 input=0.0 swap=1.7] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:30.648] FAST_SCROLL_START screen=HOME speed=7059px/s(idx=0) heap=11/256MB
+[2026-12-06 00:04:30.657] STUTTER screen=HOME fastScroll=true scroll=7059px/s(idx=0) total=91.6ms cause=ANIMATION [layout=0.2 draw=24.8 sync=0.2 gpu=3.7 anim=58.2 input=0.1 swap=3.5] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:30.665] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=3 severe100ms=0 maxFrame=91.6ms lastSpeed=idle
+[2026-12-06 00:04:30.671] STUTTER screen=HOME fastScroll=false scroll=idle total=85.0ms cause=ANIMATION [layout=0.3 draw=1.2 sync=0.3 gpu=3.7 anim=5.9 input=0.0 swap=1.6] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:30.884] FAST_SCROLL_START screen=HOME speed=5538px/s(idx=0) heap=11/256MB
+[2026-12-06 00:04:30.991] STUTTER screen=HOME fastScroll=false scroll=1156px/s(idx=0) total=84.5ms cause=ANIMATION [layout=0.3 draw=15.4 sync=0.3 gpu=4.4 anim=55.0 input=3.2 swap=2.6] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:31.001] STUTTER screen=HOME fastScroll=false scroll=1156px/s(idx=0) total=86.6ms cause=ANIMATION [layout=0.3 draw=2.3 sync=0.2 gpu=5.3 anim=7.0 input=0.0 swap=1.9] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:31.003] FAST_SCROLL_START screen=HOME speed=8941px/s(idx=0) heap=12/256MB
+[2026-12-06 00:04:31.032] SCROLL_END screen=HOME frames=4 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=86.5ms lastSpeed=idle
+[2026-12-06 00:04:31.101] FAST_SCROLL_START screen=HOME speed=10780px/s(idx=1) heap=12/256MB
+[2026-12-06 00:04:31.109] STUTTER screen=HOME fastScroll=true scroll=10780px/s(idx=1) total=78.4ms cause=ANIMATION [layout=0.2 draw=12.9 sync=0.2 gpu=4.1 anim=52.8 input=0.0 swap=2.2] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:31.116] STUTTER screen=HOME fastScroll=true scroll=10780px/s(idx=1) total=69.7ms cause=ANIMATION [layout=0.3 draw=0.9 sync=0.2 gpu=2.9 anim=5.3 input=0.0 swap=2.1] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:31.118] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=78.4ms lastSpeed=idle
+[2026-12-06 00:04:31.208] FAST_SCROLL_START screen=HOME speed=4000px/s(idx=2) heap=12/256MB
+[2026-12-06 00:04:31.269] FAST_SCROLL_START screen=HOME speed=10803px/s(idx=1) heap=12/256MB
+[2026-12-06 00:04:31.297] STUTTER screen=HOME fastScroll=false scroll=680px/s(idx=1) total=79.2ms cause=ANIMATION [layout=0.2 draw=13.1 sync=0.3 gpu=4.0 anim=55.9 input=2.4 swap=2.5] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:31.302] STUTTER screen=HOME fastScroll=false scroll=680px/s(idx=1) total=74.1ms cause=ANIMATION [layout=0.2 draw=1.0 sync=0.2 gpu=3.3 anim=5.9 input=0.0 swap=1.5] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:31.390] FAST_SCROLL_START screen=HOME speed=6804px/s(idx=0) heap=13/256MB
+[2026-12-06 00:04:31.397] STUTTER screen=HOME fastScroll=true scroll=6804px/s(idx=0) total=81.8ms cause=ANIMATION [layout=0.2 draw=22.9 sync=0.2 gpu=2.8 anim=53.4 input=0.0 swap=1.7] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:31.404] SCROLL_END screen=HOME frames=4 jank24ms=0 stutter40ms=3 severe100ms=0 maxFrame=81.7ms lastSpeed=idle
+[2026-12-06 00:04:31.409] STUTTER screen=HOME fastScroll=false scroll=idle total=74.7ms cause=ANIMATION [layout=0.2 draw=0.8 sync=0.2 gpu=3.6 anim=4.8 input=0.0 swap=1.4] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:32.117] FAST_SCROLL_START screen=HOME speed=6666px/s(idx=0) heap=13/256MB
+[2026-12-06 00:04:32.208] FAST_SCROLL_START screen=HOME speed=6423px/s(idx=0) heap=14/256MB
+[2026-12-06 00:04:32.214] STUTTER screen=HOME fastScroll=true scroll=6423px/s(idx=0) total=74.5ms cause=ANIMATION [layout=0.2 draw=14.2 sync=0.2 gpu=3.1 anim=48.7 input=3.3 swap=1.9] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:32.221] STUTTER screen=HOME fastScroll=false scroll=125px/s(idx=0) total=74.9ms cause=ANIMATION [layout=0.2 draw=2.3 sync=0.2 gpu=4.2 anim=6.9 input=0.0 swap=1.8] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:32.222] FAST_SCROLL_START screen=HOME speed=23857px/s(idx=0) heap=14/256MB
+[2026-12-06 00:04:32.297] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=74.9ms lastSpeed=idle
+[2026-12-06 00:04:32.297] FAST_SCROLL_START screen=HOME speed=11560px/s(idx=1) heap=14/256MB
+[2026-12-06 00:04:32.304] STUTTER screen=HOME fastScroll=true scroll=11560px/s(idx=1) total=73.0ms cause=ANIMATION [layout=0.2 draw=10.2 sync=0.3 gpu=3.1 anim=54.3 input=0.0 swap=2.5] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:32.309] STUTTER screen=HOME fastScroll=true scroll=11560px/s(idx=1) total=62.8ms cause=ANIMATION [layout=0.2 draw=0.6 sync=0.2 gpu=2.4 anim=4.3 input=0.0 swap=1.4] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:32.310] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=72.9ms lastSpeed=idle
+[2026-12-06 00:04:32.702] FAST_SCROLL_START screen=HOME speed=10276px/s(idx=8) heap=15/256MB
+[2026-12-06 00:04:32.756] STUTTER screen=HOME fastScroll=true scroll=10276px/s(idx=8) total=54.0ms cause=GPU_CMD [layout=0.2 draw=4.1 sync=0.2 gpu=4.3 anim=2.0 input=0.0 swap=1.9] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:32.763] STUTTER screen=HOME fastScroll=true scroll=10276px/s(idx=8) total=50.1ms cause=ANIMATION [layout=0.3 draw=5.3 sync=0.3 gpu=3.9 anim=37.0 input=0.0 swap=1.8] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:32.873] SEVERE_LAG screen=HOME fastScroll=true scroll=10514px/s(idx=6) total=107.6ms cause=ANIMATION [layout=0.1 draw=6.4 sync=0.2 gpu=3.3 anim=57.8 input=0.1 swap=1.9] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:32.880] SEVERE_LAG screen=HOME fastScroll=true scroll=25844px/s(idx=3) total=100.5ms cause=ANIMATION [layout=0.1 draw=5.9 sync=0.2 gpu=3.7 anim=31.9 input=0.0 swap=2.0] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:32.932] STUTTER screen=HOME fastScroll=true scroll=21085px/s(idx=1) total=71.1ms cause=ANIMATION [layout=0.2 draw=4.7 sync=0.2 gpu=2.9 anim=25.5 input=0.0 swap=1.5] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:32.938] STUTTER screen=HOME fastScroll=true scroll=21150px/s(idx=0) total=41.1ms cause=ANIMATION [layout=0.1 draw=2.6 sync=0.1 gpu=2.5 anim=14.0 input=0.0 swap=1.4] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:32.940] SCROLL_END screen=HOME frames=7 jank24ms=0 stutter40ms=4 severe100ms=2 maxFrame=107.6ms lastSpeed=idle
+[2026-12-06 00:04:33.290] FAST_SCROLL_START screen=HOME speed=10223px/s(idx=1) heap=8/256MB
+[2026-12-06 00:04:33.318] STUTTER screen=HOME fastScroll=true scroll=8640px/s(idx=1) total=83.9ms cause=ANIMATION [layout=0.2 draw=12.5 sync=0.2 gpu=4.5 anim=51.3 input=3.2 swap=3.6] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:33.324] STUTTER screen=HOME fastScroll=false scroll=166px/s(idx=1) total=78.6ms cause=ANIMATION [layout=0.1 draw=1.4 sync=0.2 gpu=3.5 anim=5.9 input=0.0 swap=1.7] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:33.417] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=83.8ms lastSpeed=idle
+[2026-12-06 00:04:33.418] STUTTER screen=HOME fastScroll=false scroll=idle total=89.0ms cause=ANIMATION [layout=0.1 draw=20.9 sync=0.2 gpu=4.2 anim=61.6 input=0.0 swap=1.3] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:33.420] FAST_SCROLL_START screen=HOME speed=5940px/s(idx=0) heap=9/256MB
+[2026-12-06 00:04:33.433] STUTTER screen=HOME fastScroll=false scroll=idle total=86.9ms cause=GPU_CMD [layout=0.1 draw=0.5 sync=0.2 gpu=3.3 anim=3.2 input=0.0 swap=2.7] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:33.701] STUTTER screen=HOME fastScroll=false scroll=1362px/s(idx=0) total=87.6ms cause=ANIMATION [layout=0.2 draw=10.2 sync=0.2 gpu=3.4 anim=66.5 input=4.4 swap=2.2] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:33.706] FAST_SCROLL_START screen=HOME speed=7478px/s(idx=0) heap=9/256MB
+[2026-12-06 00:04:33.716] STUTTER screen=HOME fastScroll=true scroll=7478px/s(idx=0) total=87.1ms cause=ANIMATION [layout=0.1 draw=1.5 sync=0.2 gpu=3.8 anim=6.3 input=0.0 swap=1.6] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:33.731] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=87.5ms lastSpeed=idle
+[2026-12-06 00:04:33.797] STUTTER screen=HOME fastScroll=false scroll=2000px/s(idx=0) total=67.9ms cause=ANIMATION [layout=0.1 draw=12.4 sync=0.2 gpu=4.0 anim=45.5 input=0.0 swap=1.9] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:33.799] FAST_SCROLL_START screen=HOME speed=87857px/s(idx=1) heap=10/256MB
+[2026-12-06 00:04:33.804] STUTTER screen=HOME fastScroll=true scroll=87857px/s(idx=1) total=56.9ms cause=ANIMATION [layout=0.1 draw=0.8 sync=0.2 gpu=3.4 anim=3.7 input=0.1 swap=1.6] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:33.826] SCROLL_END screen=HOME frames=3 jank24ms=1 stutter40ms=2 severe100ms=0 maxFrame=67.9ms lastSpeed=idle
+[2026-12-06 00:04:33.915] FAST_SCROLL_START screen=HOME speed=7428px/s(idx=2) heap=10/256MB
+[2026-12-06 00:04:33.973] FAST_SCROLL_START screen=HOME speed=11779px/s(idx=1) heap=10/256MB
+[2026-12-06 00:04:33.981] JANK screen=HOME fastScroll=true scroll=11779px/s(idx=1) total=26.6ms cause=GPU_CMD [layout=0.1 draw=1.2 sync=0.1 gpu=18.2 anim=1.3 input=1.9 swap=1.5] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:33.985] STUTTER screen=HOME fastScroll=true scroll=11779px/s(idx=1) total=56.4ms cause=ANIMATION [layout=0.1 draw=6.4 sync=0.1 gpu=3.1 anim=41.0 input=2.2 swap=1.2] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:33.995] STUTTER screen=HOME fastScroll=true scroll=8071px/s(idx=1) total=47.9ms cause=ANIMATION [layout=0.1 draw=0.9 sync=0.1 gpu=2.1 anim=3.0 input=0.0 swap=1.2] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:34.039] SCROLL_END screen=HOME frames=4 jank24ms=1 stutter40ms=2 severe100ms=0 maxFrame=56.4ms lastSpeed=idle
+[2026-12-06 00:04:34.040] FAST_SCROLL_START screen=HOME speed=21195px/s(idx=0) heap=11/256MB
+[2026-12-06 00:04:34.069] FAST_SCROLL_START screen=HOME speed=9157px/s(idx=0) heap=11/256MB
+[2026-12-06 00:04:34.482] FAST_SCROLL_START screen=HOME speed=7076px/s(idx=21) heap=11/256MB
+[2026-12-06 00:04:34.951] FAST_SCROLL_START screen=HOME speed=38437px/s(idx=10) heap=12/256MB
+[2026-12-06 00:04:35.534] FAST_SCROLL_START screen=HOME speed=4230px/s(idx=0) heap=12/256MB
+[2026-12-06 00:04:35.606] STUTTER screen=HOME fastScroll=false scroll=833px/s(idx=0) total=54.2ms cause=ANIMATION [layout=0.1 draw=8.2 sync=0.5 gpu=3.0 anim=36.0 input=2.4 swap=1.6] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:35.612] STUTTER screen=HOME fastScroll=false scroll=833px/s(idx=0) total=49.4ms cause=GPU_CMD [layout=0.1 draw=0.9 sync=0.2 gpu=4.7 anim=3.9 input=0.0 swap=1.6] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:35.617] FAST_SCROLL_START screen=HOME speed=8076px/s(idx=0) heap=13/256MB
+[2026-12-06 00:04:35.631] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=54.1ms lastSpeed=idle
+[2026-12-06 00:04:35.636] FAST_SCROLL_START screen=HOME speed=5842px/s(idx=0) heap=13/256MB
+[2026-12-06 00:04:35.743] STUTTER screen=HOME fastScroll=true scroll=8465px/s(idx=1) total=79.8ms cause=DRAW [layout=0.1 draw=17.3 sync=0.3 gpu=3.5 anim=8.8 input=0.0 swap=1.9] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:35.898] SEVERE_LAG screen=HOME fastScroll=true scroll=18800px/s(idx=1) total=151.0ms cause=GPU_CMD [layout=0.1 draw=0.5 sync=0.2 gpu=139.6 anim=2.8 input=0.0 swap=2.6] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:35.906] SEVERE_LAG screen=HOME fastScroll=true scroll=4986px/s(idx=2) total=141.7ms cause=ANIMATION [layout=0.2 draw=0.8 sync=0.3 gpu=4.6 anim=129.1 input=0.0 swap=2.4] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:35.917] SCROLL_END screen=HOME frames=6 jank24ms=1 stutter40ms=1 severe100ms=2 maxFrame=150.9ms lastSpeed=idle
+[2026-12-06 00:04:35.924] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=144.0ms cause=GPU_CMD [layout=0.1 draw=0.1 sync=0.5 gpu=15.7 anim=4.2 input=0.0 swap=2.0] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:36.056] JANK screen=HOME fastScroll=false scroll=idle total=26.4ms cause=GPU_CMD [layout=0.1 draw=1.0 sync=0.3 gpu=14.9 anim=0.0 input=0.0 swap=1.7] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:36.190] JANK screen=HOME fastScroll=false scroll=idle total=26.9ms cause=GPU_CMD [layout=0.1 draw=1.1 sync=0.2 gpu=14.6 anim=0.0 input=0.0 swap=1.9] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:36.311] JANK screen=HOME fastScroll=false scroll=idle total=28.1ms cause=GPU_CMD [layout=0.2 draw=1.3 sync=0.2 gpu=13.3 anim=0.0 input=0.0 swap=2.8] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:36.425] SCROLL_END screen=HOME frames=5 jank24ms=5 stutter40ms=0 severe100ms=0 maxFrame=28.5ms lastSpeed=idle
+[2026-12-06 00:04:36.439] JANK screen=HOME fastScroll=false scroll=idle total=26.0ms cause=GPU_CMD [layout=0.1 draw=0.8 sync=0.1 gpu=15.0 anim=2.5 input=0.0 swap=1.4] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:36.560] JANK screen=HOME fastScroll=false scroll=idle total=29.7ms cause=GPU_CMD [layout=0.2 draw=1.6 sync=0.2 gpu=15.9 anim=0.0 input=0.3 swap=1.9] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:36.693] JANK screen=HOME fastScroll=false scroll=idle total=28.7ms cause=GPU_CMD [layout=0.2 draw=1.2 sync=0.2 gpu=15.2 anim=0.0 input=0.0 swap=1.9] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:36.823] JANK screen=HOME fastScroll=false scroll=idle total=26.1ms cause=GPU_CMD [layout=0.2 draw=1.0 sync=0.1 gpu=14.6 anim=0.0 input=0.0 swap=1.5] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:36.894] FAST_SCROLL_START screen=HOME speed=12500px/s(idx=8) heap=14/256MB
+[2026-12-06 00:04:36.904] STUTTER screen=HOME fastScroll=true scroll=12500px/s(idx=8) total=41.3ms cause=GPU_CMD [layout=0.1 draw=2.6 sync=0.1 gpu=3.8 anim=1.5 input=0.0 swap=1.5] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:37.042] JANK screen=HOME fastScroll=true scroll=16625px/s(idx=5) total=24.7ms cause=ANIMATION [layout=0.1 draw=1.0 sync=0.2 gpu=3.1 anim=4.0 input=0.0 swap=1.7] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:37.175] JANK screen=HOME fastScroll=true scroll=5550px/s(idx=1) total=28.3ms cause=GPU_CMD [layout=0.2 draw=3.3 sync=0.2 gpu=15.1 anim=5.9 input=0.0 swap=1.7] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:37.213] SCROLL_END screen=HOME frames=21 jank24ms=15 stutter40ms=1 severe100ms=0 maxFrame=41.2ms lastSpeed=idle
+[2026-12-06 00:04:37.307] JANK screen=HOME fastScroll=false scroll=idle total=26.7ms cause=GPU_CMD [layout=0.2 draw=1.8 sync=0.2 gpu=13.2 anim=0.0 input=0.0 swap=1.8] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:37.440] JANK screen=HOME fastScroll=false scroll=39px/s(idx=0) total=26.3ms cause=GPU_CMD [layout=0.2 draw=1.0 sync=0.2 gpu=14.0 anim=0.0 input=4.0 swap=1.7] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:37.504] FAST_SCROLL_START screen=HOME speed=2756px/s(idx=0) heap=15/256MB
+[2026-12-06 00:04:37.559] STUTTER screen=HOME fastScroll=true scroll=2972px/s(idx=1) total=44.3ms cause=ANIMATION [layout=0.1 draw=2.9 sync=0.2 gpu=3.6 anim=29.4 input=0.0 swap=1.6] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:37.953] FAST_SCROLL_START screen=HOME speed=4800px/s(idx=8) heap=8/256MB
+[2026-12-06 00:04:37.988] FAST_SCROLL_START screen=HOME speed=39266px/s(idx=9) heap=8/256MB
+[2026-12-06 00:04:38.018] FAST_SCROLL_START screen=HOME speed=5076px/s(idx=2) heap=8/256MB
+[2026-12-06 00:04:38.086] SCROLL_END screen=HOME frames=35 jank24ms=6 stutter40ms=1 severe100ms=0 maxFrame=44.2ms lastSpeed=idle
+[2026-12-06 00:04:38.086] FAST_SCROLL_START screen=HOME speed=9617px/s(idx=1) heap=9/256MB
+[2026-12-06 00:04:38.111] FAST_SCROLL_START screen=HOME speed=5916px/s(idx=1) heap=9/256MB
+[2026-12-06 00:04:38.117] STUTTER screen=HOME fastScroll=true scroll=5916px/s(idx=1) total=77.6ms cause=ANIMATION [layout=0.1 draw=10.3 sync=0.2 gpu=3.5 anim=56.6 input=2.3 swap=3.5] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:38.119] SCROLL_END screen=HOME frames=1 jank24ms=0 stutter40ms=1 severe100ms=0 maxFrame=77.5ms lastSpeed=idle
+[2026-12-06 00:04:38.124] STUTTER screen=HOME fastScroll=false scroll=idle total=75.4ms cause=ANIMATION [layout=0.1 draw=1.0 sync=0.2 gpu=3.4 anim=9.1 input=0.0 swap=2.2] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:38.124] FAST_SCROLL_START screen=HOME speed=15285px/s(idx=1) heap=9/256MB
+[2026-12-06 00:04:38.204] STUTTER screen=HOME fastScroll=false scroll=idle total=73.0ms cause=ANIMATION [layout=0.1 draw=17.6 sync=0.2 gpu=3.2 anim=46.9 input=0.0 swap=1.8] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:38.205] FAST_SCROLL_START screen=HOME speed=10086px/s(idx=0) heap=9/256MB
+[2026-12-06 00:04:38.216] STUTTER screen=HOME fastScroll=false scroll=idle total=68.0ms cause=GPU_CMD [layout=0.1 draw=0.6 sync=0.3 gpu=3.2 anim=2.6 input=0.0 swap=1.4] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:38.556] FAST_SCROLL_START screen=HOME speed=11400px/s(idx=0) heap=10/256MB
+[2026-12-06 00:04:38.560] STUTTER screen=HOME fastScroll=true scroll=11400px/s(idx=0) total=72.1ms cause=ANIMATION [layout=0.1 draw=8.6 sync=0.2 gpu=3.9 anim=52.1 input=2.8 swap=3.0] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:38.572] STUTTER screen=HOME fastScroll=true scroll=11400px/s(idx=0) total=70.9ms cause=ANIMATION [layout=0.1 draw=1.5 sync=0.2 gpu=5.9 anim=6.3 input=0.0 swap=2.2] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:38.638] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=72.1ms lastSpeed=idle
+[2026-12-06 00:04:38.639] FAST_SCROLL_START screen=HOME speed=13492px/s(idx=1) heap=10/256MB
+[2026-12-06 00:04:38.645] STUTTER screen=HOME fastScroll=true scroll=13492px/s(idx=1) total=62.5ms cause=ANIMATION [layout=0.2 draw=8.8 sync=0.3 gpu=3.1 anim=45.2 input=0.0 swap=3.2] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:38.651] STUTTER screen=HOME fastScroll=true scroll=13492px/s(idx=1) total=52.9ms cause=ANIMATION [layout=0.1 draw=0.7 sync=0.2 gpu=3.5 anim=4.0 input=0.0 swap=1.6] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:38.665] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=62.5ms lastSpeed=idle
+[2026-12-06 00:04:38.768] FAST_SCROLL_START screen=HOME speed=4357px/s(idx=2) heap=11/256MB
+[2026-12-06 00:04:38.825] FAST_SCROLL_START screen=HOME speed=11810px/s(idx=1) heap=11/256MB
+[2026-12-06 00:04:38.841] STUTTER screen=HOME fastScroll=true scroll=6285px/s(idx=1) total=57.2ms cause=ANIMATION [layout=0.1 draw=6.6 sync=0.2 gpu=2.7 anim=40.6 input=2.0 swap=2.2] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:38.847] STUTTER screen=HOME fastScroll=true scroll=6285px/s(idx=1) total=48.0ms cause=ANIMATION [layout=0.1 draw=0.9 sync=0.1 gpu=2.5 anim=3.4 input=0.0 swap=1.3] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:38.898] SCROLL_END screen=HOME frames=4 jank24ms=1 stutter40ms=2 severe100ms=0 maxFrame=57.1ms lastSpeed=idle
+[2026-12-06 00:04:38.899] FAST_SCROLL_START screen=HOME speed=21875px/s(idx=0) heap=11/256MB
+[2026-12-06 00:04:39.235] FAST_SCROLL_START screen=HOME speed=5769px/s(idx=0) heap=12/256MB
+[2026-12-06 00:04:39.323] FAST_SCROLL_START screen=HOME speed=7789px/s(idx=0) heap=12/256MB
+[2026-12-06 00:04:39.326] STUTTER screen=HOME fastScroll=true scroll=7789px/s(idx=0) total=72.4ms cause=ANIMATION [layout=0.1 draw=9.3 sync=0.2 gpu=3.6 anim=50.9 input=2.6 swap=2.4] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:39.335] STUTTER screen=HOME fastScroll=true scroll=7789px/s(idx=0) total=68.4ms cause=ANIMATION [layout=0.1 draw=1.5 sync=0.2 gpu=3.5 anim=5.2 input=0.0 swap=2.6] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:39.348] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=72.3ms lastSpeed=idle
+[2026-12-06 00:04:39.401] STUTTER screen=HOME fastScroll=false scroll=2152px/s(idx=0) total=52.9ms cause=ANIMATION [layout=0.1 draw=7.7 sync=0.2 gpu=3.8 anim=37.6 input=0.0 swap=1.9] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:39.402] FAST_SCROLL_START screen=HOME speed=114428px/s(idx=1) heap=12/256MB
+[2026-12-06 00:04:39.408] STUTTER screen=HOME fastScroll=true scroll=114428px/s(idx=1) total=43.3ms cause=GPU_CMD [layout=0.1 draw=0.7 sync=0.3 gpu=3.6 anim=3.2 input=0.0 swap=3.2] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:39.474] SCROLL_END screen=HOME frames=5 jank24ms=3 stutter40ms=2 severe100ms=0 maxFrame=52.8ms lastSpeed=idle
+[2026-12-06 00:04:39.501] FAST_SCROLL_START screen=HOME speed=2666px/s(idx=2) heap=13/256MB
+[2026-12-06 00:04:39.518] SCROLL_END screen=HOME frames=2 jank24ms=1 stutter40ms=0 severe100ms=0 maxFrame=29.5ms lastSpeed=idle
+[2026-12-06 00:04:39.559] FAST_SCROLL_START screen=HOME speed=12350px/s(idx=1) heap=13/256MB
+[2026-12-06 00:04:39.582] STUTTER screen=HOME fastScroll=true scroll=6400px/s(idx=1) total=62.5ms cause=ANIMATION [layout=0.1 draw=9.7 sync=0.2 gpu=4.8 anim=37.7 input=2.2 swap=2.7] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:39.588] STUTTER screen=HOME fastScroll=true scroll=6400px/s(idx=1) total=56.7ms cause=ANIMATION [layout=0.1 draw=1.1 sync=0.4 gpu=4.4 anim=5.2 input=0.0 swap=1.9] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:39.663] STUTTER screen=HOME fastScroll=true scroll=12911px/s(idx=0) total=63.9ms cause=ANIMATION [layout=0.1 draw=18.0 sync=0.2 gpu=3.4 anim=37.6 input=0.0 swap=2.2] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:39.669] SCROLL_END screen=HOME frames=4 jank24ms=0 stutter40ms=3 severe100ms=0 maxFrame=63.8ms lastSpeed=idle
+[2026-12-06 00:04:39.670] STUTTER screen=HOME fastScroll=false scroll=idle total=53.4ms cause=ANIMATION [layout=0.1 draw=0.6 sync=0.2 gpu=3.1 anim=3.9 input=0.0 swap=1.6] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:39.671] FAST_SCROLL_START screen=HOME speed=34642px/s(idx=0) heap=13/256MB
+[2026-12-06 00:04:39.686] FAST_SCROLL_START screen=HOME speed=10928px/s(idx=0) heap=14/256MB
+[2026-12-06 00:04:39.869] FAST_SCROLL_START screen=HOME speed=6428px/s(idx=0) heap=14/256MB
+[2026-12-06 00:04:39.953] FAST_SCROLL_START screen=HOME speed=6666px/s(idx=0) heap=14/256MB
+[2026-12-06 00:04:39.956] STUTTER screen=HOME fastScroll=true scroll=6666px/s(idx=0) total=68.2ms cause=ANIMATION [layout=0.1 draw=8.0 sync=0.2 gpu=3.2 anim=48.8 input=2.6 swap=2.0] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:39.964] STUTTER screen=HOME fastScroll=true scroll=6666px/s(idx=0) total=64.8ms cause=ANIMATION [layout=0.1 draw=1.4 sync=0.2 gpu=4.4 anim=5.2 input=0.0 swap=1.7] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:39.970] FAST_SCROLL_START screen=HOME speed=35500px/s(idx=0) heap=14/256MB
+[2026-12-06 00:04:39.984] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=68.2ms lastSpeed=idle
+[2026-12-06 00:04:40.023] FAST_SCROLL_START screen=HOME speed=2796px/s(idx=0) heap=15/256MB
+[2026-12-06 00:04:40.030] STUTTER screen=HOME fastScroll=true scroll=2796px/s(idx=0) total=48.4ms cause=ANIMATION [layout=0.1 draw=7.6 sync=0.2 gpu=3.5 anim=29.2 input=0.0 swap=3.4] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:40.075] SCROLL_END screen=HOME frames=4 jank24ms=1 stutter40ms=1 severe100ms=0 maxFrame=48.3ms lastSpeed=idle
+[2026-12-06 00:04:40.194] FAST_SCROLL_START screen=HOME speed=12035px/s(idx=1) heap=15/256MB
+[2026-12-06 00:04:40.216] STUTTER screen=HOME fastScroll=true scroll=11000px/s(idx=1) total=62.2ms cause=ANIMATION [layout=0.1 draw=8.7 sync=0.2 gpu=3.9 anim=44.3 input=2.5 swap=1.9] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:40.222] STUTTER screen=HOME fastScroll=true scroll=11000px/s(idx=1) total=56.8ms cause=ANIMATION [layout=0.1 draw=1.5 sync=0.2 gpu=3.5 anim=4.9 input=0.0 swap=1.6] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:40.296] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=62.2ms lastSpeed=idle
+[2026-12-06 00:04:40.297] STUTTER screen=HOME fastScroll=false scroll=idle total=66.1ms cause=ANIMATION [layout=0.1 draw=17.1 sync=0.2 gpu=3.8 anim=40.5 input=0.0 swap=1.9] firstDraw=false heap=15/256MB
+[2026-12-06 00:04:40.300] FAST_SCROLL_START screen=HOME speed=11144px/s(idx=0) heap=15/256MB
+[2026-12-06 00:04:40.311] STUTTER screen=HOME fastScroll=false scroll=idle total=62.2ms cause=GPU_CMD [layout=0.1 draw=0.7 sync=0.2 gpu=3.3 anim=3.0 input=0.0 swap=1.6] firstDraw=false heap=16/256MB
+[2026-12-06 00:04:40.625] FAST_SCROLL_START screen=HOME speed=2407px/s(idx=0) heap=8/256MB
+[2026-12-06 00:04:40.640] STUTTER screen=HOME fastScroll=true scroll=2407px/s(idx=0) total=58.0ms cause=ANIMATION [layout=0.1 draw=7.8 sync=0.2 gpu=2.9 anim=40.4 input=3.1 swap=2.1] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:40.652] STUTTER screen=HOME fastScroll=true scroll=7055px/s(idx=0) total=53.9ms cause=ANIMATION [layout=0.1 draw=1.3 sync=0.2 gpu=3.5 anim=4.5 input=0.0 swap=1.7] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:40.669] SCROLL_END screen=HOME frames=3 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=58.0ms lastSpeed=idle
+[2026-12-06 00:04:40.710] FAST_SCROLL_START screen=HOME speed=3125px/s(idx=0) heap=8/256MB
+[2026-12-06 00:04:40.715] STUTTER screen=HOME fastScroll=true scroll=3125px/s(idx=0) total=49.8ms cause=ANIMATION [layout=0.1 draw=7.7 sync=0.2 gpu=3.7 anim=31.5 input=0.0 swap=1.7] firstDraw=false heap=8/256MB
+[2026-12-06 00:04:40.741] SCROLL_END screen=HOME frames=3 jank24ms=1 stutter40ms=1 severe100ms=0 maxFrame=49.7ms lastSpeed=idle
+[2026-12-06 00:04:40.921] FAST_SCROLL_START screen=HOME speed=13938px/s(idx=1) heap=9/256MB
+[2026-12-06 00:04:40.936] STUTTER screen=HOME fastScroll=true scroll=13938px/s(idx=1) total=54.0ms cause=ANIMATION [layout=0.1 draw=7.8 sync=0.2 gpu=3.5 anim=36.4 input=3.3 swap=2.0] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:40.950] STUTTER screen=HOME fastScroll=true scroll=17526px/s(idx=1) total=50.2ms cause=ANIMATION [layout=0.1 draw=1.3 sync=0.2 gpu=3.6 anim=4.3 input=0.0 swap=2.1] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:41.018] SCROLL_END screen=HOME frames=2 jank24ms=0 stutter40ms=2 severe100ms=0 maxFrame=53.9ms lastSpeed=idle
+[2026-12-06 00:04:41.020] STUTTER screen=HOME fastScroll=false scroll=idle total=71.3ms cause=ANIMATION [layout=0.1 draw=16.4 sync=0.2 gpu=3.5 anim=46.0 input=0.0 swap=1.6] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:41.021] FAST_SCROLL_START screen=HOME speed=10073px/s(idx=0) heap=9/256MB
+[2026-12-06 00:04:41.033] STUTTER screen=HOME fastScroll=false scroll=idle total=66.9ms cause=GPU_CMD [layout=0.1 draw=0.5 sync=0.2 gpu=3.5 anim=2.4 input=0.0 swap=2.2] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:41.558] JANK screen=HOME fastScroll=false scroll=idle total=25.2ms cause=DRAW [layout=0.1 draw=15.5 sync=0.3 gpu=4.9 anim=0.0 input=0.2 swap=2.7] firstDraw=false heap=9/256MB
+[2026-12-06 00:04:41.879] SEVERE_LAG screen=PROFILE fastScroll=false scroll=idle total=192.0ms cause=DRAW [layout=0.1 draw=72.9 sync=0.7 gpu=4.7 anim=69.4 input=0.0 swap=1.8] firstDraw=false heap=10/256MB
+[2026-12-06 00:04:44.021] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=207.8ms cause=ANIMATION [layout=0.1 draw=81.1 sync=0.2 gpu=2.6 anim=110.4 input=0.0 swap=1.2] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:44.029] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=125.4ms cause=ANIMATION [layout=0.1 draw=12.0 sync=0.1 gpu=1.5 anim=21.3 input=0.0 swap=1.6] firstDraw=false heap=11/256MB
+[2026-12-06 00:04:44.965] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=116.2ms cause=ANIMATION [layout=0.2 draw=4.5 sync=0.1 gpu=2.4 anim=30.3 input=0.0 swap=1.6] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:45.073] STUTTER screen=HOME fastScroll=false scroll=idle total=57.6ms cause=DRAW [layout=0.1 draw=26.6 sync=0.1 gpu=3.7 anim=24.2 input=0.0 swap=2.1] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:45.581] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=173.3ms cause=ANIMATION [layout=0.1 draw=42.8 sync=0.2 gpu=4.1 anim=118.5 input=0.0 swap=2.5] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:45.590] STUTTER screen=HOME fastScroll=false scroll=idle total=87.7ms cause=ANIMATION [layout=0.1 draw=1.5 sync=0.1 gpu=2.1 anim=28.5 input=0.0 swap=3.2] firstDraw=false heap=12/256MB
+[2026-12-06 00:04:46.372] STUTTER screen=HOME fastScroll=false scroll=idle total=89.8ms cause=ANIMATION [layout=0.3 draw=3.4 sync=0.1 gpu=1.8 anim=23.4 input=0.0 swap=1.4] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:46.483] STUTTER screen=HOME fastScroll=false scroll=idle total=49.3ms cause=DRAW [layout=0.1 draw=23.3 sync=0.1 gpu=2.6 anim=20.1 input=0.0 swap=1.9] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:46.488] STUTTER screen=HOME fastScroll=false scroll=idle total=40.1ms cause=ANIMATION [layout=0.1 draw=1.1 sync=0.1 gpu=3.3 anim=5.0 input=0.0 swap=1.6] firstDraw=false heap=13/256MB
+[2026-12-06 00:04:46.991] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=244.5ms cause=DRAW [layout=0.3 draw=138.6 sync=0.2 gpu=5.1 anim=97.9 input=0.0 swap=1.3] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:46.994] SEVERE_LAG screen=HOME fastScroll=false scroll=idle total=213.2ms cause=ANIMATION [layout=0.1 draw=7.2 sync=0.1 gpu=2.0 anim=28.1 input=0.0 swap=1.1] firstDraw=false heap=14/256MB
+[2026-12-06 00:04:48.439] LOGGING_DISABLED
